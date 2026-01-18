@@ -507,13 +507,14 @@
 
                 // 3. Handle Navigation
                 const pageMap = {
-                    'Dashboard': 'Dashboard.html',
-                    'Daily Meal Selection': 'MealSElection.html',
-                    'Units and Bills': 'Units and bills.html',
-                    'Feedback & Polls': 'GiveOpinion.html',
-                    'My Profile': 'MyProfile.html',
-                    'Logout': 'Login.html'
-                };
+    'Dashboard': 'Dashboard.html',
+    'Daily Meal Selection': 'mealselection.html', // Updated
+    'Units and Bills': 'units-and-bills.html',    // Updated
+    'Feedback & Polls': 'GiveOpinion.html',
+    'My Profile': 'MyProfile.html',
+    'Logout': 'index.html'                        // Updated
+};
+                
 
                 const target = pageMap[this.title];
                 if (target) {
@@ -527,4 +528,5 @@
     });
 </script>
 </body>
+
 </html>
