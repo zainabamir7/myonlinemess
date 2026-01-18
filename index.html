@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFlow Pro | Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==================================== */
+        /* ===== BASE & UTILITY STYLES (Strictly Green & Orange) ===== */
+        /* ==================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            /* STICKING TO THE COLOR SCHEME */
+            --primary-color: #2e7d32; /* Green */
+            --secondary-color: #ff9800; /* Orange */
+            --danger-color: #f44336; /* Red */
+            --info-color: #2196f3; /* Blue */
+            --background-light: #f8f9fa;
+            --background-dark: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #666;
+            --border-color: #e0e0e0;
+            --shadow-light: 0 5px 20px rgba(0, 0, 0, 0.08);
+            --shadow-medium: 0 8px 24px rgba(46, 125, 50, 0.15);
+        }
+
+        body {
+            background: var(--background-light);
+            min-height: 100vh;
+            display: flex;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1b5e20;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+
+        /* ==================================== */
+        /* ===== SIDEBAR (80px Standard) ===== */
+        /* ==================================== */
+        .sidebar {
+    width: 80px;
+    background: var(--primary-color);
+    height: 100vh;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0; /* Balanced padding */
+    box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+        .logo-icon-small {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .nav-icon {
+    width: 60px; /* Slightly wider for better hit area */
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column; /* Stack icon and tiny text if needed */
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    color: rgba(255, 255, 255, 0.7); /* Muted white for inactive */
+    font-size: 20px; /* Precise icon size */
+    text-decoration: none;
+    position: relative;
+}
+
+.nav-icon:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+        .nav-icon.active {
+    background: var(--secondary-color); /* Orange accent for active */
+    color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+        .nav-icon.active::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 20px;
+            background: white;
+            border-radius: 2px;
+        }
+        /* Dashboard is the first icon, so it's active by default */
+        .sidebar a:nth-child(2) {
+             /* Dashboard icon */
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .sidebar a:nth-child(2)::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 20px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        /* ==================================== */
+        /* ===== MAIN CONTENT & HEADER ===== */
+        /* ==================================== */
+        .main-content {
+            flex: 1;
+            margin-left: 80px; /* Offset for the sidebar */
+            padding: 25px;
+            min-height: 100vh;
+            width: calc(100% - 80px); /* Fill remaining space */
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-title {
+            color: var(--primary-color);
+            font-size: 26px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title i {
+            font-size: 22px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .role-selector {
+            display: flex;
+            align-items: center;
+            background: #f0f0f0;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 14px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        .role-selector i {
+            color: var(--secondary-color);
+            margin-right: 8px;
+        }
+
+        /* ==================================== */
+        /* ===== DASHBOARD SPECIFIC STYLES ===== */
+        /* ==================================== */
+
+        /* Motivational Message Card */
+        .motivational-card {
+            background: #2e7d32; /* Primary green */
+            color: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            
+            /* Background Image/Overlay */
+            background-image: url('https://picsum.photos/1000/400'); /* Placeholder image */
+            background-size: cover;
+            background-position: center;
+            
+            /* Dark overlay for readability */
+            z-index: 1; 
+        }
+        
+        .motivational-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4); /* Dark shade overlay */
+            z-index: 2;
+        }
+
+        .motivational-content {
+            z-index: 3; /* Content above overlay */
+        }
+        
+        .motivational-content h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+        
+        .motivational-content p {
+            font-size: 18px;
+            font-weight: 500;
+            color: #ccc;
+        }
+
+
+        /* Navigation Grid */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            padding-top: 10px;
+        }
+
+        .module-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border-color);
+            text-align: left;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .module-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-medium);
+            transform: translateY(-4px);
+        }
+
+        .module-icon {
+            font-size: 36px;
+            color: var(--secondary-color); /* Use orange for accent icons */
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        /* Specific override for Profile icon - since it is also the primary color in other pages, stick to orange here for dashboard card contrast */
+        .module-card[data-page="my-profile"] .module-icon {
+            color: var(--primary-color); /* Use Green for Profile/User related */
+        }
+        .module-card[data-page="menu-list"] .module-icon {
+             color: var(--secondary-color);
+        }
+
+        .module-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+
+        .module-card p {
+            font-size: 13px;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        /* ==================================== */
+        /* ===== RESPONSIVENESS (Mobile) ===== */
+        /* ==================================== */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none; 
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+                width: 100%;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+            
+            .motivational-card {
+                padding: 30px 20px;
+                min-height: 150px;
+            }
+            .motivational-content h2 {
+                font-size: 24px;
+            }
+            .motivational-content p {
+                font-size: 16px;
+            }
+
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar" class="sidebar">
+        <div class="logo-icon-small" title="Zainab Amir">Z</div>
+
+
+        <a href="index.html" class="nav-icon active" title="Dashboard">
+    <i class="fas fa-tachometer-alt"></i>
+    <span class="mobile-only-text">Dashboard</span>
+</a>
+<a href="mealselection.html" class="nav-icon" title="Daily Meal Selection">
+    <i class="fas fa-utensils"></i>
+    <span class="mobile-only-text">Meal Selection</span>
+</a>
+<a href="units-and-bills.html" class="nav-icon" title="Units and Bills">
+    <i class="fas fa-file-invoice-dollar"></i>
+    <span class="mobile-only-text">Billing</span>
+</a>
+<a href="giveopinion.html" class="nav-icon" title="Feedback & Polls">
+    <i class="fas fa-comment-dots"></i>
+    <span class="mobile-only-text">Feedback</span>
+</a>
+<a href="myprofile.html" class="nav-icon" title="My Profile">
+    <i class="fas fa-user-cog"></i>
+    <span class="mobile-only-text">Profile</span>
+</a>
+<a href="login.html" class="nav-icon" title="Logout">
+    <i class="fas fa-sign-out-alt"></i>
+    <span class="mobile-only-text">Logout</span>
+</a>
+        
+        <!-- <a href="#" class="nav-icon" title="Dashboard"><i class="fas fa-tachometer-alt"></i></a>
+        <a href="#" class="nav-icon" title="AI Procurement"><i class="fas fa-robot"></i></a>
+        <a href="#" class="nav-icon" title="Purchase Verification"><i class="fas fa-clipboard-check"></i></a>
+        <a href="#" class="nav-icon" title="Inventory Control"><i class="fas fa-boxes"></i></a>
+        <a href="#" class="nav-icon" title="Current Units"><i class="fas fa-weight-hanging"></i></a>
+        <a href="#" class="nav-icon" title="Meal Planning"><i class="fas fa-calendar-alt"></i></a>
+        <a href="#" class="nav-icon" title="Select Meals"><i class="fas fa-clipboard-list"></i></a>
+        <a href="#" class="nav-icon" title="Culinary Operations"><i class="fas fa-utensils"></i></a>
+        <a href="#" class="nav-icon" title="Billing Page"><i class="fas fa-file-invoice-dollar"></i></a>
+        <a href="#" class="nav-icon" title="History & Reports"><i class="fas fa-chart-bar"></i></a> -->
+    </div>
+
+    <div class="main-content">
+        
+        <div class="header">
+            <h1 class="page-title" id="pageTitle">
+                <i class="fas fa-home"></i>  Dashboard
+            </h1>
+            <div class="header-actions">
+                <div class="role-selector">
+                    <i class="fas fa-user-tag"></i> <span id="currentRole">Student</span>
+                </div>
+                <button class="btn btn-secondary" title="Notifications"><i class="fas fa-bell"></i></button>
+            </div>
+        </div>
+        
+        <div class="motivational-card">
+            <div class="motivational-content">
+                <h2>🍲 Start Your Day Right!</h2>
+                <p>“The secret of getting ahead is getting started.” — Mark Twain</p>
+                <p style="font-size: 14px; margin-top: 10px; color: #f0f0f0;">Your next meal is Lunch at 1:00 PM.</p>
+            </div>
+        </div>
+        
+        <h2 style="font-size: 20px; font-weight: 600; color: var(--primary-color); margin-bottom: 25px;">Quick Access Modules</h2>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-bottom: 30px;">
+    <div style="background: white; padding: 15px; border-radius: 12px; border-left: 4px solid var(--secondary-color); box-shadow: var(--shadow-light);">
+        <small style="color: var(--text-light);">Remaining Units</small>
+        <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">42</div>
+    </div>
+    <div style="background: white; padding: 15px; border-radius: 12px; border-left: 4px solid var(--info-color); box-shadow: var(--shadow-light);">
+        <small style="color: var(--text-light);">Meals This Month</small>
+        <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">86%</div>
+    </div>
+    <div style="background: white; padding: 15px; border-radius: 12px; border-left: 4px solid var(--danger-color); box-shadow: var(--shadow-light);">
+        <small style="color: var(--text-light);">Polls Pending</small>
+        <div style="font-size: 24px; font-weight: bold; color: var(--primary-color);">2</div>
+    </div>
+</div>
+        
+        <div class="module-grid">
+            
+            <a href="#" class="module-card" data-page="my-profile">
+                <i class="fas fa-user-circle module-icon"></i>
+                <h3>My Profile</h3>
+                <p>Update photo, change password, and generate meal QR code.</p>
+            </a>
+            
+            <a href="#" class="module-card" data-page="select-meals">
+                <i class="fas fa-utensils module-icon" style="color: var(--secondary-color);"></i>
+                <h3>Select Meals</h3>
+                <p>View the daily menu and confirm your meal selections.</p>
+            </a>
+            
+            <a href="#" class="module-card" data-page="view-bills">
+                <i class="fas fa-file-invoice-dollar module-icon" style="color: var(--secondary-color);"></i>
+                <h3>View Bills</h3>
+               
+                <p>Check your payment history.</p>
+<span style="display:inline-block; margin-top:10px; padding:4px 8px; background:#fff3e0; color:#e65100; border-radius:4px; font-weight:bold; font-size:12px;">
+   Current Due: $45.00
+</span>
+            </a>
+            
+            <a href="#" class="module-card" data-page="give-opinion">
+                <i class="fas fa-comment-dots module-icon" style="color: var(--secondary-color);"></i>
+                <h3>Give Opinion</h3>
+                <p>Submit feedback on food quality or participate in mess polls.</p>
+            </a>
+            
+            <a href="#" class="module-card" data-page="menu-list">
+                <i class="fas fa-clipboard-list module-icon" style="color: var(--secondary-color);"></i>
+                <h3>Menu List</h3>
+                <p>See the complete monthly or weekly meal plan and forecast.</p>
+            </a>
+            
+            <a href="#" class="module-card" data-page="announcements">
+                <i class="fas fa-bullhorn module-icon" style="color: var(--info-color);"></i>
+                <h3>Announcements</h3>
+                <p>Stay informed about important updates from the Mess Admin.</p>
+            </a>
+
+        </div>
+        
+    </div>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const navLinks = document.querySelectorAll('.nav-icon');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                // 1. Remove active class from all
+                navLinks.forEach(l => l.classList.remove('active'));
+                
+                // 2. Add to clicked
+                this.classList.add('active');
+
+                // 3. Handle Navigation
+                const pageMap = {
+                    'Dashboard': 'Dashboard.html',
+                    'Daily Meal Selection': 'MealSElection.html',
+                    'Units and Bills': 'Units and bills.html',
+                    'Feedback & Polls': 'GiveOpinion.html',
+                    'My Profile': 'MyProfile.html',
+                    'Logout': 'Login.html'
+                };
+
+                const target = pageMap[this.title];
+                if (target) {
+                    // Small delay to allow animation to be seen
+                    setTimeout(() => {
+                        window.location.href = target;
+                    }, 150);
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,683 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFlow Pro | Give Opinion (Feedback & Polls)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==================================== */
+        /* ===== BASE & UTILITY STYLES (Strictly Green & Orange) ===== */
+        /* ==================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            /* STICKING TO THE COLOR SCHEME */
+            --primary-color: #2e7d32; /* Green */
+            --secondary-color: #ff9800; /* Orange */
+            --danger-color: #f44336; /* Red */
+            --info-color: #2196f3; /* Blue */
+            --success-color: #4caf50;
+            --background-light: #f8f9fa;
+            --background-dark: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #666;
+            --border-color: #e0e0e0;
+            --shadow-light: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background: var(--background-light);
+            min-height: 100vh;
+            display: flex;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* General Card styles */
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            padding: 22px 30px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1b5e20;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        /* Form elements */
+        input[type="text"], input[type="number"], textarea, select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 100%;
+            transition: border-color 0.2s;
+            background: var(--background-light);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        /* ==================================== */
+        /* ===== SIDEBAR (80px Standard) ===== */
+        /* ==================================== */
+        .sidebar {
+            width: 80px;
+            background: var(--primary-color);
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 30px;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .logo-icon-small {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .nav-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            transition: all 0.2s ease;
+            color: white;
+            font-size: 22px;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .nav-icon.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-icon.active::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 20px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        /* ==================================== */
+        /* ===== MAIN CONTENT & HEADER ===== */
+        /* ==================================== */
+        .main-content {
+            flex: 1;
+            margin-left: 80px; /* Offset for the sidebar */
+            padding: 25px;
+            min-height: 100vh;
+            width: calc(100% - 80px); /* Fill remaining space */
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-title {
+            color: var(--primary-color);
+            font-size: 26px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title i {
+            font-size: 22px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .role-selector {
+            display: flex;
+            align-items: center;
+            background: #f0f0f0;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 14px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        .role-selector i {
+            color: var(--secondary-color);
+            margin-right: 8px;
+        }
+
+        /* Module Specific Styles */
+        .dashboard-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 25px; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Tab/View Selector for Feedback/Polls */
+        .tab-selector {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .tab-selector button {
+            background: none;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-light);
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .tab-selector button.active {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        /* Poll Styles */
+        .poll-question {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+        .poll-option {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: var(--background-dark);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .poll-option:hover {
+            background: #e0e0e0;
+        }
+        .poll-option input[type="radio"] {
+            margin-right: 15px;
+            accent-color: var(--primary-color);
+        }
+        .poll-results {
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        .poll-result-bar {
+            background: var(--primary-color);
+            height: 10px;
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+        .poll-bar-container {
+            background: var(--background-dark);
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        
+        /* New Poll Form */
+        .poll-choice {
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .poll-choice input {
+            flex-grow: 1;
+        }
+        .remove-choice {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+
+        /* ==================================== */
+        /* ===== RESPONSIVENESS (Mobile) ===== */
+        /* ==================================== */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none; /* Hide sidebar completely for simple standalone view */
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+                width: 100%;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            /* Content Grids Stack on Mobile */
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar" class="sidebar">
+        <div class="logo-icon-small" title="Zainab Amir">Z</div>
+        
+        <a href="#" class="nav-icon" title="Dashboard"><i class="fas fa-tachometer-alt"></i></a>
+        <a href="#" class="nav-icon" title="AI Procurement"><i class="fas fa-robot"></i></a>
+        <a href="#" class="nav-icon" title="Purchase Verification"><i class="fas fa-clipboard-check"></i></a>
+        <a href="#" class="nav-icon" title="Inventory Control"><i class="fas fa-boxes"></i></a>
+        <a href="#" class="nav-icon" title="Current Units"><i class="fas fa-weight-hanging"></i></a>
+        <a href="#" class="nav-icon" title="Meal Planning"><i class="fas fa-calendar-alt"></i></a>
+        <a href="#" class="nav-icon" title="Select Meals"><i class="fas fa-clipboard-list"></i></a>
+        <a href="#" class="nav-icon" title="Culinary Operations"><i class="fas fa-utensils"></i></a>
+        <a href="#" class="nav-icon" title="Billing Page"><i class="fas fa-file-invoice-dollar"></i></a>
+        <a href="#" class="nav-icon" title="History & Reports"><i class="fas fa-chart-bar"></i></a>
+        <a href="#" class="nav-icon active" data-page="give-opinion" title="Give Opinion">
+            <i class="fas fa-comment-dots"></i>
+        </a>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="header">
+            <h1 class="page-title" id="pageTitle">
+                <i class="fas fa-comment-dots"></i>  Give Opinion
+            </h1>
+            <div class="header-actions">
+                <div class="role-selector">
+                    <i class="fas fa-user-tag"></i> <span id="currentRole">Student</span>
+                </div>
+                <input type="text" class="search-box" placeholder="Search polls..." style="padding: 10px 15px; border-radius: 8px; width: 200px;">
+                <button class="btn btn-secondary" title="Notifications"><i class="fas fa-bell"></i></button>
+            </div>
+        </div>
+        
+        <div id="opinion-content" class="page-content active">
+            
+            <div class="tab-selector">
+                <button id="showFeedback" class="active"><i class="fas fa-comment"></i> Submit Feedback</button>
+                <button id="showPolls"><i class="fas fa-poll"></i> View/Create Polls</button>
+            </div>
+
+            <div class="dashboard-grid">
+                
+                <div class="content-card" id="feedbackCard">
+                    <div class="card-header">
+                        <h2>📝 Submit Your Valuable Feedback</h2>
+                    </div>
+                    <form class="card-content" id="feedbackForm">
+                        <div class="input-group">
+                            <label for="feedbackType">Category</label>
+                            <select id="feedbackType">
+                                <option>Food Quality</option>
+                                <option>Dining Service & Cleanliness</option>
+                                <option>Mess Staff Behavior</option>
+                                <option>Other Suggestion</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="comments">Comments (Write about food, service, or cleanliness)</label>
+                            <textarea id="comments" placeholder="Your comments here..."></textarea>
+                        </div>
+                        
+                        <div style="text-align: right; margin-top: 20px;">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Submit Feedback</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="content-card" id="pollsCard" style="display: none;">
+                    <div class="card-header">
+                        <h2>📊 Available Polls</h2>
+                        <button class="btn btn-secondary" id="openCreatePollBtn"><i class="fas fa-plus"></i> Create New Poll</button>
+                    </div>
+                    <div class="card-content">
+                        <div style="margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px dashed var(--border-color);">
+                            <div class="poll-question">1. Should we have Pasta instead of Rajma next week?</div>
+                            <form class="poll-form" data-poll-id="1">
+                                <label class="poll-option">
+                                    <input type="radio" name="poll1" value="yes"> Yes, please!
+                                    <div class="poll-results">
+                                        <div class="poll-bar-container"><div class="poll-result-bar" style="width: 65%;"></div></div>
+                                        <small>65% (130 Votes)</small>
+                                    </div>
+                                </label>
+                                <label class="poll-option">
+                                    <input type="radio" name="poll1" value="no" checked> No, Rajma is better.
+                                    <div class="poll-results">
+                                        <div class="poll-bar-container"><div class="poll-result-bar" style="width: 35%; background: var(--secondary-color);"></div></div>
+                                        <small>35% (70 Votes)</small>
+                                    </div>
+                                </label>
+                                <div style="text-align: right; margin-top: 15px;">
+                                    <button type="submit" class="btn btn-primary" disabled><i class="fas fa-check"></i> Voted</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div style="margin-bottom: 30px; padding-bottom: 20px;">
+                            <div class="poll-question">2. Rate the cleanliness of the dining hall this week:</div>
+                            <form class="poll-form" data-poll-id="2">
+                                <label class="poll-option">
+                                    <input type="radio" name="poll2" value="excellent"> Excellent
+                                    <div class="poll-results"><small>25%</small></div>
+                                </label>
+                                <label class="poll-option">
+                                    <input type="radio" name="poll2" value="good"> Good
+                                    <div class="poll-results"><small>55%</small></div>
+                                </label>
+                                <label class="poll-option">
+                                    <input type="radio" name="poll2" value="poor"> Poor
+                                    <div class="poll-results"><small>20%</small></div>
+                                </label>
+                                <div style="text-align: right; margin-top: 15px;">
+                                    <button type="submit" class="btn btn-primary"><i class="fas fa-vote-yea"></i> Submit Vote</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-card" id="createPollCard" style="display: none;">
+                    <div class="card-header">
+                        <h2>➕ Create New Custom Poll</h2>
+                    </div>
+                    <form class="card-content" id="createPollForm">
+                        <div class="input-group">
+                            <label for="pollQuestion">Poll Question</label>
+                            <input type="text" id="pollQuestion" placeholder="e.g., What should be the Friday special dish?">
+                        </div>
+                        
+                        <label>Options (Minimum 2)</label>
+                        <div id="pollOptionsContainer">
+                            <div class="poll-choice">
+                                <input type="text" name="choice[]" placeholder="Option 1" required>
+                                <button type="button" class="remove-choice" style="visibility: hidden;"><i class="fas fa-times"></i></button>
+                            </div>
+                            <div class="poll-choice">
+                                <input type="text" name="choice[]" placeholder="Option 2" required>
+                                <button type="button" class="remove-choice" style="visibility: hidden;"><i class="fas fa-times"></i></button>
+                            </div>
+                        </div>
+                        
+                        <button type="button" class="btn btn-secondary" id="addOptionBtn" style="width: 100%; margin: 15px 0;"><i class="fas fa-plus-circle"></i> Add Another Option</button>
+                        
+                        <div style="text-align: right; margin-top: 20px;">
+                            <button type="submit" class="btn btn-primary"><i class="fas fa-upload"></i> Publish Poll</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+        </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const feedbackCard = document.getElementById('feedbackCard');
+            const pollsCard = document.getElementById('pollsCard');
+            const createPollCard = document.getElementById('createPollCard');
+            const showFeedbackBtn = document.getElementById('showFeedback');
+            const showPollsBtn = document.getElementById('showPolls');
+            const openCreatePollBtn = document.getElementById('openCreatePollBtn');
+
+            // --- TAB SWITCHING LOGIC ---
+            function showView(view) {
+                // Reset states
+                feedbackCard.style.display = 'none';
+                pollsCard.style.display = 'none';
+                createPollCard.style.display = 'none';
+                showFeedbackBtn.classList.remove('active');
+                showPollsBtn.classList.remove('active');
+                
+                if (view === 'feedback') {
+                    feedbackCard.style.display = 'block';
+                    showFeedbackBtn.classList.add('active');
+                    // Ensure the second column is hidden for feedback view
+                    document.querySelector('.dashboard-grid').style.gridTemplateColumns = '1fr';
+                } else if (view === 'polls') {
+                    pollsCard.style.display = 'block';
+                    showPollsBtn.classList.add('active');
+                    // Reset grid for polls view
+                    document.querySelector('.dashboard-grid').style.gridTemplateColumns = '1fr 1fr';
+                } else if (view === 'createPoll') {
+                    createPollCard.style.display = 'block';
+                    showPollsBtn.classList.add('active');
+                    // Use a single column for create poll form
+                    document.querySelector('.dashboard-grid').style.gridTemplateColumns = '1fr';
+                }
+            }
+
+            showFeedbackBtn.addEventListener('click', () => showView('feedback'));
+            showPollsBtn.addEventListener('click', () => showView('polls'));
+            openCreatePollBtn.addEventListener('click', () => showView('createPoll'));
+
+
+            // --- FEEDBACK FEATURE LOGIC ---
+            document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const comments = document.getElementById('comments').value.trim();
+                if (comments.length === 0) {
+                    alert('❌ Please write your comments before submitting feedback.');
+                    return;
+                }
+                
+                // Simulate success and database storage
+                alert('✅ Thank you! Your feedback has been submitted successfully.');
+                this.reset();
+            });
+
+            // --- POLL VOTING LOGIC ---
+            document.querySelectorAll('.poll-form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const pollId = this.dataset.pollId;
+                    const selectedOption = this.querySelector(`input[name="poll${pollId}"]:checked`);
+
+                    if (!selectedOption) {
+                        alert('Please select an option to vote.');
+                        return;
+                    }
+                    
+                    alert(`✅ Your vote for option "${selectedOption.value}" in Poll ${pollId} has been successfully recorded.`);
+                    this.querySelector('button[type="submit"]').textContent = 'Voted';
+                    this.querySelector('button[type="submit"]').disabled = true;
+                    // Disable all radios after voting
+                    this.querySelectorAll('input[type="radio"]').forEach(radio => radio.disabled = true);
+                });
+            });
+            
+            // --- CUSTOM POLL CREATION LOGIC ---
+            const pollOptionsContainer = document.getElementById('pollOptionsContainer');
+            const addOptionBtn = document.getElementById('addOptionBtn');
+
+            function updateRemoveButtons() {
+                const choices = pollOptionsContainer.querySelectorAll('.poll-choice');
+                choices.forEach((choice, index) => {
+                    const removeBtn = choice.querySelector('.remove-choice');
+                    // Only show remove button if there are more than 2 choices
+                    removeBtn.style.visibility = choices.length > 2 ? 'visible' : 'hidden';
+                });
+            }
+
+            addOptionBtn.addEventListener('click', function() {
+                const choices = pollOptionsContainer.querySelectorAll('.poll-choice');
+                if (choices.length >= 5) {
+                    alert('Maximum 5 options allowed.');
+                    return;
+                }
+                
+                const newChoice = document.createElement('div');
+                newChoice.classList.add('poll-choice');
+                newChoice.innerHTML = `
+                    <input type="text" name="choice[]" placeholder="Option ${choices.length + 1}" required>
+                    <button type="button" class="remove-choice"><i class="fas fa-times"></i></button>
+                `;
+                
+                // Add event listener for the new remove button
+                newChoice.querySelector('.remove-choice').addEventListener('click', function() {
+                    newChoice.remove();
+                    updateRemoveButtons();
+                });
+
+                pollOptionsContainer.appendChild(newChoice);
+                updateRemoveButtons();
+            });
+            
+            // Initial setup for remove buttons
+            pollOptionsContainer.querySelectorAll('.remove-choice').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.closest('.poll-choice').remove();
+                    updateRemoveButtons();
+                });
+            });
+            updateRemoveButtons(); // Run on load
+
+            document.getElementById('createPollForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const question = document.getElementById('pollQuestion').value.trim();
+                const choices = Array.from(document.querySelectorAll('input[name="choice[]"]')).map(input => input.value.trim()).filter(val => val.length > 0);
+                
+                if (question.length < 10) {
+                    alert('❌ Please enter a meaningful poll question (at least 10 characters).');
+                    return;
+                }
+                if (choices.length < 2) {
+                    alert('❌ Please provide at least two options for the poll.');
+                    return;
+                }
+                
+                // Simulate poll creation
+                alert(`✅ Poll "${question}" successfully published with options: ${choices.join(', ')}.`);
+                
+                // Simulate returning to the polls list
+                this.reset();
+                showView('polls');
+            });
+            
+            // Start on Feedback view by default
+            showView('feedback');
+
+        });
+    </script>
+</body>
+</html>

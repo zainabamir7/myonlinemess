@@ -1,0 +1,2368 @@
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFlow Pro | Unified Responsive Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==================================== */
+        /* ===== BASE & UTILITY STYLES ===== */
+        /* ==================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            /* STICKING TO THE COLOR SCHEME */
+            --primary-color: #2e7d32; /* Green */
+            --secondary-color: #ff9800; /* Orange */
+            --danger-color: #f44336; /* Red */
+            --info-color: #2196f3; /* Blue */
+            --background-light: #f8f9fa;
+            --background-dark: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #666;
+            --border-color: #e0e0e0;
+            --shadow-light: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background: var(--background-light);
+            min-height: 100vh;
+            display: flex;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Scrolling for the main content area */
+        .main-content {
+            overflow-y: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        /* General Card styles */
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            padding: 22px 30px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1b5e20;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        /* Form elements */
+        input[type="text"], input[type="number"], select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 100%;
+            transition: border-color 0.2s;
+            background: var(--background-light);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .status-ready, .status-verified, .alert-low { background: #e8f5e9; color: var(--primary-color); }
+        .status-in-progress, .alert-expiring { background: #fff3e0; color: var(--secondary-color); }
+        .status-pending { background: #e3f2fd; color: var(--info-color); }
+        .status-low { background: #ffebee; color: var(--danger-color); }
+
+        /* Tables */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .items-table th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--border-color);
+            font-size: 14px;
+        }
+        .items-table td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        .items-table tr:hover {
+            background: #fafafa;
+        }
+
+
+        /* ==================================== */
+        /* ===== SIDEBAR (80px Standard) ===== */
+        /* ==================================== */
+        .sidebar {
+            width: 80px;
+            background: var(--primary-color);
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 30px;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transition: transform 0.3s ease-in-out, width 0.3s ease;
+        }
+
+        .logo-icon-small {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .nav-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+            transition: all 0.2s ease;
+            color: white;
+            font-size: 22px;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .nav-icon:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .nav-icon.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-icon.active::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 20px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        /* Mobile specific text for the wider sidebar */
+        .mobile-only-text {
+            display: none;
+            margin-left: 15px;
+            white-space: nowrap;
+        }
+
+        /* ==================================== */
+        /* ===== MAIN CONTENT & HEADER ===== */
+        /* ==================================== */
+        .main-content {
+            flex: 1;
+            margin-left: 80px; /* Offset for the sidebar */
+            padding: 25px;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-title {
+            color: var(--primary-color);
+            font-size: 26px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title i {
+            font-size: 22px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        /* Added Feature: Role Selector */
+        .role-selector {
+            display: flex;
+            align-items: center;
+            background: #f0f0f0;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 14px;
+            color: var(--text-dark);
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .role-selector:hover {
+            background: #e0e0e0;
+        }
+        .role-selector i {
+            color: var(--secondary-color);
+            margin-right: 8px;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-toggle {
+            display: none; /* Hidden on desktop */
+            font-size: 24px;
+            color: var(--primary-color);
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            margin-right: 15px;
+        }
+
+        /* ==================================== */
+        /* ===== MODULE SPECIFIC STYLES ===== */
+        /* ==================================== */
+        /* Dashboard Grid */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        .overview-card, .module-card {
+             transition: all 0.3s ease;
+             cursor: pointer;
+        }
+        .overview-card:hover, .module-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 8px 24px rgba(46, 125, 50, 0.15);
+            transform: translateY(-4px);
+        }
+        .card-icon { color: var(--primary-color); }
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* AI Procurement & Verification Workflow Steps */
+        .workflow-steps-wide {
+            display: flex;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+        .workflow-steps-wide::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+        .workflow-steps-wide .step {
+            flex: 1;
+        }
+        .workflow-steps-wide .step-circle {
+            background: white;
+            border: 2px solid var(--border-color);
+        }
+        .workflow-steps-wide .step.active .step-circle {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 0 0 5px rgba(46, 125, 50, 0.2);
+        }
+        .ai-input-section {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        .draft-selection {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .draft-card.selected {
+            border-color: var(--primary-color);
+            background: #e8f5e9;
+        }
+
+        /* Inventory Control Grids */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+        .alert-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+            background: var(--background-light);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 20px 10px;
+            border-radius: 12px;
+            background: #f9f9f9;
+        }
+
+        /* Culinary Operations */
+        .action-card {
+            border: 3px solid transparent;
+        }
+        .action-card:hover {
+            border-color: #ffcc80; /* Secondary-color light */
+        }
+        .action-card.active {
+            border-color: var(--primary-color);
+        }
+        .current-status {
+            background: #f1f8e9;
+            border-left: 5px solid var(--primary-color);
+        }
+        .workflow-container {
+            display: none;
+            padding: 30px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-light);
+        }
+
+
+        /* ==================================== */
+        /* ===== RESPONSIVENESS (Mobile) ===== */
+        /* ==================================== */
+
+        /* Mobile Sidebar Overlay */
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1500;
+            display: none;
+            transition: opacity 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px; /* Wider for easier touch interaction */
+                left: 0;
+                transform: translateX(-200px); /* Initially hidden */
+                padding-top: 10px;
+            }
+            
+            .sidebar.active {
+                transform: translateX(0); /* Slide in */
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .mobile-menu-toggle {
+                display: block; /* Show hamburger menu on mobile */
+            }
+
+            .page-title-container {
+                display: flex;
+                align-items: center;
+            }
+
+            /* Adjust Sidebar Content for Mobile */
+            .logo-icon-small { display: none; }
+            .nav-icon {
+                justify-content: flex-start;
+                padding-left: 20px;
+                gap: 15px;
+                width: 100%;
+                height: 50px;
+                margin: 5px 0;
+                border-radius: 0;
+            }
+            .nav-icon::after { display: none; }
+            .mobile-only-text {
+                display: block;
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+            /* Content Grids Stack on Mobile */
+            .overview-grid, .modules-grid, .ai-input-section, .draft-selection, .verification-methods {
+                grid-template-columns: 1fr;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr; /* Stack columns */
+            }
+            .header-actions {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header-actions {
+                margin-top: 15px;
+                justify-content: space-between;
+                width: 100%;
+            }
+            .role-selector {
+                order: 1;
+            }
+            .search-box {
+                order: 3;
+            }
+            .btn {
+                order: 2;
+                font-size: 12px;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+    
+    <div id="sidebar" class="sidebar mobile-closed">
+        <div class="logo-icon-small" title="StockFlow Pro">S</div>
+        
+        <a href="#" class="nav-icon active" data-page="dashboard" title="Dashboard">
+            <i class="fas fa-tachometer-alt"></i>
+            <span class="mobile-only-text">Dashboard</span>
+        </a>
+        <a href="#" class="nav-icon" data-page="ai-procurement" title="AI Procurement">
+            <i class="fas fa-robot"></i>
+            <span class="mobile-only-text">AI Procurement</span>
+        </a>
+        <a href="#" class="nav-icon" data-page="purchase-verification" title="Purchase Verification">
+            <i class="fas fa-clipboard-check"></i>
+            <span class="mobile-only-text">Verification</span>
+        </a>
+        <a href="#" class="nav-icon" data-page="inventory-control" title="Inventory Control">
+            <i class="fas fa-boxes"></i>
+            <span class="mobile-only-text">Inventory</span>
+        </a>
+        <a href="#" class="nav-icon" data-page="culinary-operations" title="Culinary Operations">
+            <i class="fas fa-utensils"></i>
+            <span class="mobile-only-text">Culinary Ops</span>
+        </a>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="header">
+            <div class="page-title-container">
+                <button class="mobile-menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                <h1 class="page-title" id="pageTitle">
+                    <i class="fas fa-tachometer-alt"></i> StockFlow Pro | Dashboard
+                </h1>
+            </div>
+            <div class="header-actions">
+                <div class="role-selector" id="roleSelector">
+                    <i class="fas fa-user-tag"></i> <span id="currentRole">Stock Manager</span>
+                </div>
+                <input type="text" class="search-box" placeholder="Search items or modules..." style="padding: 10px 15px; border-radius: 8px; width: 200px;">
+                <button class="btn btn-secondary" title="Notifications"><i class="fas fa-bell"></i></button>
+                <button class="btn btn-primary" id="userProfile" title="User Profile"><i class="fas fa-user-circle"></i></button>
+            </div>
+        </div>
+        
+        <div id="app-content">
+
+            <div id="dashboard-content" class="page-content active">
+                <div style="max-width: 1200px; margin: 0 auto;">
+
+                    <h2 class="section-title" style="font-size: 22px; margin-bottom: 20px;">Overview</h2>
+                    <div class="overview-grid">
+                        <div class="overview-card">
+                            <i class="fas fa-cubes card-icon"></i>
+                            <span class="card-value">128</span>
+                            <span class="card-label">Total Stock Items</span>
+                        </div>
+                        <div class="overview-card">
+                            <i class="fas fa-exclamation-triangle card-icon" style="color: var(--danger-color);"></i>
+                            <span class="card-value">5</span>
+                            <span class="card-label">Low Stock Alerts</span>
+                        </div>
+                        <div class="overview-card">
+                            <i class="fas fa-hand-holding-usd card-icon" style="color: #4caf50;"></i>
+                            <span class="card-value">₹45.2K</span>
+                            <span class="card-label">Last Purchase Value</span>
+                        </div>
+                        <div class="overview-card">
+                            <i class="fas fa-utensils card-icon" style="color: var(--secondary-color);"></i>
+                            <span class="card-value">3</span>
+                            <span class="card-label">Active Meal Sessions</span>
+                        </div>
+                    </div>
+
+                    <h2 class="section-title" style="font-size: 22px; margin-top: 40px; margin-bottom: 20px;">Core Modules</h2>
+                    <div class="modules-grid">
+                        <div class="module-card content-card" data-target-page="ai-procurement">
+                            <div class="module-header" style="padding: 15px;">
+                                <i class="fas fa-robot module-icon-lg" style="font-size: 30px; color: white; background: var(--info-color); padding: 12px; border-radius: 8px;"></i>
+                                <div><div style="font-size: 18px; font-weight: 600;">AI Procurement</div><div style="font-size: 13px; color: var(--text-light); margin-top: 5px;">Automated ingredient forecasting</div></div>
+                            </div>
+                            <div style="padding: 15px; border-top: 1px dashed #f0f0f0;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div style="text-align: center;"><span style="font-size: 18px; font-weight: 700; color: var(--primary-color);">98%</span><span style="display: block; font-size: 11px; color: var(--text-light);">Accuracy</span></div>
+                                    <div style="text-align: center;"><span style="font-size: 18px; font-weight: 700; color: var(--primary-color);">5</span><span style="display: block; font-size: 11px; color: var(--text-light);">Draft Lists</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-card content-card" data-target-page="inventory-control">
+                            <div class="module-header" style="padding: 15px;">
+                                <i class="fas fa-boxes module-icon-lg" style="font-size: 30px; color: white; background: var(--primary-color); padding: 12px; border-radius: 8px;"></i>
+                                <div><div style="font-size: 18px; font-weight: 600;">Inventory Control</div><div style="font-size: 13px; color: var(--text-light); margin-top: 5px;">Real-time stock monitoring & alerts</div></div>
+                            </div>
+                            <div style="padding: 15px; border-top: 1px dashed #f0f0f0;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div style="text-align: center;"><span style="font-size: 18px; font-weight: 700; color: var(--primary-color);">128</span><span style="display: block; font-size: 11px; color: var(--text-light);">Items</span></div>
+                                    <div style="text-align: center;"><span style="font-size: 18px; font-weight: 700; color: var(--danger-color);">7</span><span style="display: block; font-size: 11px; color: var(--text-light);">Expiring Soon</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="module-card content-card" data-target-page="culinary-operations">
+                            <div class="module-header" style="padding: 15px;">
+                                <i class="fas fa-utensils module-icon-lg" style="font-size: 30px; color: white; background: var(--secondary-color); padding: 12px; border-radius: 8px;"></i>
+                                <div><div style="font-size: 18px; font-weight: 600;">Culinary Operations</div><div style="font-size: 13px; color: var(--text-light); margin-top: 5px;">Item issue/return workflow for chefs</div></div>
+                            </div>
+                            <div style="padding: 15px; border-top: 1px dashed #f0f0f0;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <div style="text-align: center;"><span style="font-size: 18px; font-weight: 700; color: var(--primary-color);">25</span><span style="display: block; font-size: 11px; color: var(--text-light);">Issues (Today)</span></div>
+                                    <div style="text-align: center;"><span style="font-size: 18px; font-weight: 700; color: var(--primary-color);">9</span><span style="display: block; font-size: 11px; color: var(--text-light);">Returns (Today)</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="ai-procurement-content" class="page-content" style="display: none;">
+                <div class="workflow-steps-wide">
+                    <div class="step active" data-step="1">
+                        <div class="step-circle" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">1</div>
+                        <div class="step-label" style="text-align: center; font-size: 12px;">Generate List</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-circle" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">2</div>
+                        <div class="step-label" style="text-align: center; font-size: 12px;">Review & Edit</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-circle" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">3</div>
+                        <div class="step-label" style="text-align: center; font-size: 12px;">Finalize</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-circle" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">4</div>
+                        <div class="step-label" style="text-align: center; font-size: 12px;">Complete</div>
+                    </div>
+                </div>
+
+                <div class="ai-steps">
+                    <div class="content-card" id="aiStep1">
+                        <div class="card-header">
+                            <h2>🤖 Generate AI Ingredient List</h2>
+                            <div class="status-badge status-pending">Step 1 of 4</div>
+                        </div>
+                        <div class="card-content">
+                            <p style="color: var(--text-light); margin-bottom: 30px;">Input the parameters for AI-driven ingredient list generation.</p>
+                            <div class="ai-input-section">
+                                <div class="input-group"><label for="numStudents">Expected Students/Servings</label><input type="number" id="numStudents" value="500"></div>
+                                <div class="input-group"><label for="timePeriod">Purchase Period</label><select id="timePeriod"><option value="4" selected>Weekly</option><option value="12">Monthly</option></select></div>
+                                <div class="input-group"><label for="consumptionHistory">Base Consumption History</label><select id="consumptionHistory"><option value="4" selected>Last 4 Weeks</option><option value="8">Last 2 Months</option></select></div>
+                                <div class="input-group"><label for="stockThreshold">Current Stock Consideration</label><select id="stockThreshold"><option value="20" selected>Normal (Below 20%)</option><option value="30">All Items</option></select></div>
+                            </div>
+                            <div class="ai-preview" style="background: #f1f8e9; border: 2px dashed #a5d6a7; border-radius: 12px; padding: 25px; margin-bottom: 30px;">
+                                <p style="font-size: 14px; color: var(--text-dark);">The AI will forecast consumption for **500 students** over **1 week**, using consumption data from the **last 4 weeks** and prioritizing items where current stock is **below 20%** of the calculated requirement.</p>
+                            </div>
+                            <div style="text-align: right;"><button class="btn btn-primary" id="generateListBtn"><i class="fas fa-magic"></i> Generate List</button></div>
+                        </div>
+                    </div>
+
+                    <div class="content-card" id="aiStep2" style="display: none;">
+                        <div class="card-header"><h2>📝 Review & Edit Purchase List</h2><div class="status-badge status-in-progress">Step 2 of 4</div></div>
+                        <div class="card-content">
+                            <table class="items-table">
+                                <thead><tr><th>Item</th><th>Forecasted Qty</th><th>Current Stock</th><th>Required Qty</th><th>Action</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Basmati Rice (KG)</td><td>100</td><td>50</td><td><input type="number" value="50" style="width: 80px; padding: 5px;"></td><td><button class="btn btn-secondary" style="padding: 5px 10px;"><i class="fas fa-trash"></i></button></td></tr>
+                                    <tr><td>Sunflower Oil (L)</td><td>15</td><td>5</td><td><input type="number" value="10" style="width: 80px; padding: 5px;"></td><td><button class="btn btn-secondary" style="padding: 5px 10px;"><i class="fas fa-trash"></i></button></td></tr>
+                                    <tr><td>Potatoes (KG)</td><td>40</td><td>100</td><td><input type="number" value="0" style="width: 80px; padding: 5px;"></td><td><button class="btn btn-secondary" style="padding: 5px 10px;"><i class="fas fa-trash"></i></button></td></tr>
+                                </tbody>
+                            </table>
+                            <div style="text-align: right; margin-top: 20px;">
+                                <button class="btn btn-secondary"><i class="fas fa-plus-circle"></i> Add Item</button>
+                                <button class="btn btn-primary" id="proceedToFinalize" style="margin-left: 10px;"><i class="fas fa-arrow-right"></i> Proceed to Finalize</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card" id="aiStep3" style="display: none;">
+                        <div class="card-header"><h2>✅ Finalize & Approve</h2><div class="status-badge status-ready">Step 3 of 4</div></div>
+                        <div class="card-content">
+                            <p style="margin-bottom: 20px;">Review the final list before saving and sharing with the purchaser.</p>
+                            <div style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                                <p><strong>Total Items:</strong> 3</p>
+                                <p><strong>Total Estimated Quantity:</strong> 60 Units (KG/L)</p>
+                            </div>
+                            <table class="items-table">
+                                <thead><tr><th>Item</th><th>Required Qty</th><th>Notes</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Basmati Rice</td><td>50 kg</td><td>Urgent replacement needed.</td></tr>
+                                    <tr><td>Sunflower Oil</td><td>10 L</td><td>Vendor X is cheaper.</td></tr>
+                                </tbody>
+                            </table>
+                            <div style="text-align: right; margin-top: 30px;">
+                                <button class="btn btn-secondary" id="backToEdit"><i class="fas fa-arrow-left"></i> Back to Edit</button>
+                                <button class="btn btn-secondary" id="printList"><i class="fas fa-print"></i> Print List</button>
+                                <button class="btn btn-primary" id="approveList" style="margin-left: 10px;"><i class="fas fa-check-circle"></i> Approve & Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="purchase-verification-content" class="page-content" style="display: none;">
+                <div class="workflow-steps-wide">
+                    <div class="step active" data-step="1">
+                        <div class="step-circle" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">1</div>
+                        <div class="step-label" style="text-align: center; font-size: 12px;">Load Draft</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-circle" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">2</div>
+                        <div class="step-label" style="text-align: center; font-size: 12px;">Scan Items</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-circle" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">3</div>
+                        <div class="step-label" style="text-align: center; font-size: 12px;">Verification</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-circle" style="width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 10px;">4</div>
+                        <div class="step-label" style="text-align: center; font-size: 12px;">Finalize</div>
+                    </div>
+                </div>
+                
+                <div class="pv-steps">
+                    <div class="content-card" id="pvStep1">
+                        <div class="card-header"><h2>Load Draft Purchase List</h2><div class="status-badge status-in-progress">Step 1 of 4</div></div>
+                        <div class="card-content">
+                            <h3 style="margin-bottom: 20px; color: var(--text-dark);">Select Draft List to Verify</h3>
+                            <div class="draft-selection">
+                                <div class="draft-card selected" style="padding: 20px; border: 2px solid var(--primary-color); border-radius: 12px;">
+                                    <div style="font-weight: 600; font-size: 16px;">Weekly Purchase - Mar W2</div>
+                                    <div style="font-size: 12px; color: var(--text-light); margin-top: 5px;">15-Mar-2024 | <strong>12 Items</strong> | John Doe</div>
+                                </div>
+                                <div class="draft-card" style="padding: 20px; border: 2px solid #ddd; border-radius: 12px;">
+                                    <div style="font-weight: 600; font-size: 16px;">Ad-hoc Veggies</div>
+                                    <div style="font-size: 12px; color: var(--text-light); margin-top: 5px;">17-Mar-2024 | <strong>4 Items</strong> | Jane Smith</div>
+                                </div>
+                                <div class="draft-card" style="padding: 20px; border: 2px solid #ddd; border-radius: 12px;">
+                                    <div style="font-weight: 600; font-size: 16px;">Monthly Grains</div>
+                                    <div style="font-size: 12px; color: var(--text-light); margin-top: 5px;">01-Mar-2024 | <strong>8 Items</strong> | John Doe</div>
+                                </div>
+                            </div>
+                            <div style="text-align: right; margin-top: 30px;"><button class="btn btn-primary" id="loadDraftBtn"><i class="fas fa-arrow-right"></i> Proceed to Scan</button></div>
+                        </div>
+                    </div>
+
+                    <div class="content-card" id="pvStep2" style="display: none;">
+                        <div class="card-header"><h2>🛒 Scan/Enter Purchased Items</h2><div class="status-badge status-in-progress">Step 2 of 4</div></div>
+                        <div class="card-content">
+                            <input type="text" placeholder="Scan Barcode or Enter Item Code" style="margin-bottom: 20px; font-size: 16px;">
+                            <div style="background: #f0f0f0; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                                <p style="font-size: 14px;">Last Scanned: **Basmati Rice (50 kg)**. Enter Quantity Received: <input type="number" value="50" style="width: 60px; display: inline-block; margin-left: 10px;"></p>
+                            </div>
+                            <table class="items-table">
+                                <thead><tr><th>Item</th><th>Required Qty</th><th>Received Qty</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Basmati Rice</td><td>50 kg</td><td>50 kg</td><td><span class="status-badge status-ready">Match</span></td></tr>
+                                    <tr><td>Sunflower Oil</td><td>10 L</td><td>8 L</td><td><span class="status-badge status-low">Mismatch (-2L)</span></td></tr>
+                                </tbody>
+                            </table>
+                            <div style="text-align: right; margin-top: 30px;"><button class="btn btn-primary" id="proceedToVerification"><i class="fas fa-arrow-right"></i> Proceed to Verification</button></div>
+                        </div>
+                    </div>
+
+                    <div class="content-card" id="pvStep3" style="display: none;">
+                        <div class="card-header"><h2>🔐 Record Verification</h2><div class="status-badge status-ready">Step 3 of 4</div></div>
+                        <div class="card-content">
+                            <h3 style="margin-bottom: 20px;">Verification Method (Biometric/Alternative)</h3>
+                            <div class="verification-methods">
+                                <div class="method-card selected" id="methodBiometric">
+                                    <i class="fas fa-fingerprint" style="font-size: 40px; color: var(--primary-color);"></i>
+                                    <p style="font-weight: 600; margin-top: 15px;">Biometric Scan</p>
+                                </div>
+                                <div class="method-card" id="methodAlternative">
+                                    <i class="fas fa-signature" style="font-size: 40px; color: var(--secondary-color);"></i>
+                                    <p style="font-weight: 600; margin-top: 15px;">Alternative Signature</p>
+                                </div>
+                            </div>
+                            <div style="text-align: center; margin-top: 30px;"><button class="btn btn-primary" id="recordVerification"><i class="fas fa-lock"></i> Record Verification</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="inventory-control-content" class="page-content" style="display: none;">
+                <div class="dashboard-grid">
+                    <div>
+                        <div class="content-card">
+                            <div class="card-header"><h2>⚠️ Critical Stock Alerts</h2><button class="btn btn-secondary"><i class="fas fa-eye"></i> View All</button></div>
+                            <div class="card-content">
+                                <div class="alert-item" style="border-left: 5px solid var(--danger-color); margin-bottom: 15px;">
+                                    <div style="margin-right: 15px; font-size: 24px;">🔻</div>
+                                    <div style="flex-grow: 1;"><div style="font-weight: 600;">Low Stock Items</div><div style="font-size: 13px; color: var(--text-light);">5 items below minimum stock level</div></div>
+                                    <button class="btn btn-secondary" style="padding: 8px 15px;"> View </button>
+                                </div>
+                                <div class="alert-item" style="border-left: 5px solid var(--secondary-color);">
+                                    <div style="margin-right: 15px; font-size: 24px;">⏰</div>
+                                    <div style="flex-grow: 1;"><div style="font-weight: 600;">Items Expiring Soon</div><div style="font-size: 13px; color: var(--text-light);">3 items expiring in next 7 days</div></div>
+                                    <button class="btn btn-secondary" style="padding: 8px 15px;"> View </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h2 class="section-title" style="font-size: 20px; margin-top: 30px; margin-bottom: 20px;">Current Stock Levels</h2>
+                        <div class="content-card">
+                            <table class="items-table stock-table">
+                                <thead><tr><th>Item Name</th><th>Category</th><th>Quantity</th><th>Unit Price</th><th>Status</th><th>Action</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Rice (Basmati)</strong></td><td>Grains</td><td>150 kg</td><td>₹85.00</td><td><span class="status-badge status-ready">In Stock</span></td><td><button class="btn btn-secondary" style="padding: 5px 10px;">Details</button></td></tr>
+                                    <tr><td><strong>Oil (Sunflower)</strong></td><td>Fats & Oils</td><td>10 L</td><td>₹145.00</td><td><span class="status-badge status-low">Low Stock</span></td><td><button class="btn btn-primary" style="padding: 5px 10px;">Replenish</button></td></tr>
+                                    <tr><td><strong>Tomato Sauce</strong></td><td>Condiments</td><td>24 units</td><td>₹40.00</td><td><span class="status-badge status-in-progress">Expiring Soon</span></td><td><button class="btn btn-secondary" style="padding: 5px 10px;">Details</button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="content-card">
+                            <div class="card-header"><h2>Quick Actions</h2></div>
+                            <div class="card-content">
+                                <button class="btn btn-secondary" style="width: 100%; margin-bottom: 10px;" id="actionNewItem"><i class="fas fa-plus-circle"></i> Add New Item</button>
+                                <button class="btn btn-secondary" style="width: 100%; margin-bottom: 10px;" id="actionStockTake"><i class="fas fa-clipboard-list"></i> Start Stock Take</button>
+                                <button class="btn btn-secondary" style="width: 100%; margin-bottom: 10px;" id="actionAdjustStock"><i class="fas fa-sync-alt"></i> Adjust Stock Level</button>
+                                <button class="btn btn-secondary" style="width: 100%;" id="actionViewReports"><i class="fas fa-chart-line"></i> View Reports</button>
+                            </div>
+                        </div>
+                        <div class="content-card">
+                            <div class="card-header"><h2>Stock Statistics</h2></div>
+                            <div class="card-content">
+                                <div class="stats-grid">
+                                    <div class="stat-card">
+                                        <i class="fas fa-cubes" style="color: var(--primary-color); font-size: 24px; margin-bottom: 5px;"></i>
+                                        <div class="stat-value" style="font-size: 22px; font-weight: 700;">128</div>
+                                        <div class="stat-label" style="font-size: 12px; color: var(--text-light);">Total SKUs</div>
+                                    </div>
+                                    <div class="stat-card">
+                                        <i class="fas fa-rupee-sign" style="color: #4caf50; font-size: 24px; margin-bottom: 5px;"></i>
+                                        <div class="stat-value" style="font-size: 22px; font-weight: 700;">₹89,450</div>
+                                        <div class="stat-label" style="font-size: 12px; color: var(--text-light);">Total Value</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="culinary-operations-content" class="page-content" style="display: none;">
+                
+                <div id="dashboardView">
+                    <div class="dashboard-grid">
+                        <div class="today-operations">
+                            <h2 class="section-title" style="font-size: 22px; margin-bottom: 20px;">Today's Meal Operations</h2>
+                            <div class="current-status content-card" style="padding: 25px;">
+                                <div style="font-size: 20px; font-weight: 700; color: var(--primary-color);">Lunch</div>
+                                <div style="font-size: 14px; color: var(--text-light); margin-top: 5px;">Current Active Session (1:00 PM - 3:00 PM)</div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 15px;">
+                                    <div>
+                                        <span style="font-size: 18px; font-weight: 700; color: var(--text-dark);" id="studentsOpenedCount">250</span>
+                                        <span style="font-size: 13px; color: var(--text-light);"> / 480 Expected Students</span>
+                                    </div>
+                                </div>
+                                <div style="background: white; height: 8px; border-radius: 4px; margin-top: 10px; overflow: hidden;">
+                                    <div id="progressFill" style="width: 52%; height: 100%; background: var(--secondary-color); border-radius: 4px; transition: width 1s ease;"></div>
+                                </div>
+                            </div>
+                            
+                            <h3 class="section-title" style="font-size: 20px; margin-top: 30px; margin-bottom: 20px;">Quick Actions</h3>
+                            <div class="quick-actions" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                                <div class="action-card content-card" id="issueItemsCard" style="text-align: center; padding: 25px;">
+                                    <i class="fas fa-utensils" style="font-size: 40px; color: var(--primary-color);"></i>
+                                    <div style="font-weight: 600; margin-top: 15px;">Issue Items to Chef</div>
+                                </div>
+                                <div class="action-card content-card" id="returnItemsCard" style="text-align: center; padding: 25px;">
+                                    <i class="fas fa-undo" style="font-size: 40px; color: var(--secondary-color);"></i>
+                                    <div style="font-weight: 600; margin-top: 15px;">Receive Returns</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="content-card">
+                                <div class="card-header"><h2>📊 Consumption History</h2></div>
+                                <div class="card-content">
+                                    <p style="font-size: 14px;">Total Issues This Week: <strong>120</strong></p>
+                                    <p style="font-size: 14px;">Average Return Rate: <strong>8%</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="issueWorkflow" class="workflow-container">
+                    <h2 style="color: var(--primary-color); margin-bottom: 20px;">Issue Items Workflow</h2>
+                    <p style="margin-bottom: 30px;">Generate a list, issue the items, and record verification.</p>
+
+                    <div class="content-card">
+                        <div class="card-header"><h3>List Generation</h3></div>
+                        <div class="card-content">
+                            <label for="mealSelect">Select Meal Session:</label>
+                            <select id="mealSelect" style="margin-bottom: 15px;"><option>Lunch (1:00 PM)</option><option>Dinner (7:00 PM)</option></select>
+                            <button class="btn btn-secondary" style="margin-right: 10px;">Generate Based on Menu</button>
+                            <button class="btn btn-primary" id="issueProceed1">Proceed with List</button>
+                        </div>
+                    </div>
+
+                    <div class="content-card" style="margin-top: 20px;">
+                        <div class="card-header"><h3>Item Issuance</h3></div>
+                        <div class="card-content">
+                            <table class="items-table">
+                                <thead><tr><th>Item</th><th>Required</th><th>Issued</th><th>Status</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Potatoes</td><td>20 kg</td><td>20 kg</td><td><span class="status-badge status-ready">Issued</span></td></tr>
+                                    <tr><td>Onions</td><td>15 kg</td><td><input type="number" value="14" style="width: 60px; padding: 5px;"> kg</td><td><span class="status-badge status-low">Low Stock</span></td></tr>
+                                </tbody>
+                            </table>
+                            <div style="text-align: right; margin-top: 20px;"><button class="btn btn-primary" id="issueProceed2"><i class="fas fa-arrow-right"></i> Finalize Issue</button></div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn btn-secondary" id="backFromIssue" style="margin-top: 20px;">← Back to Dashboard</button>
+                    </div>
+                </div>
+
+                <div id="returnWorkflow" class="workflow-container">
+                    <h2 style="color: var(--primary-color); margin-bottom: 20px;">Receive Returns Workflow</h2>
+                    <p style="margin-bottom: 30px;">Record unused items returned by the chef.</p>
+
+                    <div class="content-card">
+                        <div class="card-header"><h3>Record Returned Items</h3></div>
+                        <div class="card-content">
+                            <input type="text" placeholder="Scan Barcode or Enter Item Name" style="margin-bottom: 20px;">
+                            <table class="items-table">
+                                <thead><tr><th>Item</th><th>Issued Qty</th><th>Returned Qty</th><th>Action</th></tr></thead>
+                                <tbody>
+                                    <tr><td>Tomatoes</td><td>10 kg</td><td><input type="number" value="1" style="width: 60px; padding: 5px;"> kg</td><td><button class="btn btn-primary" style="padding: 5px 10px;">Record</button></td></tr>
+                                    <tr><td>Cumin Seeds</td><td>0.5 kg</td><td>0 kg</td><td></td></tr>
+                                </tbody>
+                            </table>
+                            <div style="text-align: right; margin-top: 20px;"><button class="btn btn-primary" id="returnFinalize"><i class="fas fa-check-circle"></i> Complete Return</button></div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn btn-secondary" id="backFromReturn" style="margin-top: 20px;">← Back to Dashboard</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navIcons = document.querySelectorAll('.nav-icon');
+            const pageContents = document.querySelectorAll('.page-content');
+            const pageTitleElement = document.getElementById('pageTitle');
+            const sidebar = document.getElementById('sidebar');
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebarOverlay = document.getElementById('sidebarOverlay');
+            const moduleCards = document.querySelectorAll('.module-card');
+            const roleSelector = document.getElementById('roleSelector');
+            const currentRoleText = document.getElementById('currentRole');
+
+            const pageTitles = {
+                'dashboard': '<i class="fas fa-tachometer-alt"></i> StockFlow Pro | Dashboard',
+                'ai-procurement': '<i class="fas fa-robot"></i> AI Procurement Console',
+                'purchase-verification': '<i class="fas fa-clipboard-check"></i> Purchase Verification',
+                'inventory-control': '<i class="fas fa-boxes"></i> Inventory Control Center',
+                'culinary-operations': '<i class="fas fa-utensils"></i> Culinary Operations'
+            };
+
+            // --- USER ROLE SWITCHING (ADDED FUNCTION) ---
+            const roles = ['Stock Manager', 'Purchaser', 'Chef'];
+            let activeRoleIndex = 0;
+
+            function updateRole(newRole) {
+                currentRoleText.textContent = newRole;
+                alert(`Role switched to: ${newRole}\n\nAccess rights adjusted.`);
+                // In a real app, this would trigger access control logic
+            }
+            
+            roleSelector.addEventListener('click', function() {
+                activeRoleIndex = (activeRoleIndex + 1) % roles.length;
+                updateRole(roles[activeRoleIndex]);
+            });
+
+            // --- NAVIGATION & RESPONSIVENESS ---
+            
+            function toggleMobileSidebar() {
+                const isActive = sidebar.classList.toggle('active');
+                if (isActive) {
+                    sidebarOverlay.style.display = 'block';
+                } else {
+                    sidebarOverlay.style.display = 'none';
+                }
+            }
+            menuToggle.addEventListener('click', toggleMobileSidebar);
+            sidebarOverlay.addEventListener('click', toggleMobileSidebar);
+
+
+            function switchPage(pageId) {
+                navIcons.forEach(icon => {
+                    icon.classList.remove('active');
+                    if (icon.getAttribute('data-page') === pageId) {
+                        icon.classList.add('active');
+                    }
+                });
+
+                pageContents.forEach(content => {
+                    content.style.display = 'none';
+                });
+                const targetPage = document.getElementById(pageId + '-content');
+                if (targetPage) {
+                    targetPage.style.display = 'block';
+                }
+
+                pageTitleElement.innerHTML = pageTitles[pageId] || 'StockFlow Pro';
+
+                if (window.innerWidth <= 768 && sidebar.classList.contains('active')) {
+                    toggleMobileSidebar();
+                }
+                
+                document.querySelector('.main-content').scrollTop = 0;
+            }
+
+            // Event listeners for sidebar navigation
+            navIcons.forEach(icon => {
+                icon.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    switchPage(this.getAttribute('data-page'));
+                });
+            });
+
+            // Event listener for Dashboard Module Cards
+            moduleCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    switchPage(this.getAttribute('data-target-page'));
+                });
+            });
+            
+            // --- MODULE WORKFLOW LOGIC (SIMULATED FUNCTIONS) ---
+
+            // AI Procurement Workflow
+            const aiSteps = document.querySelectorAll('.ai-steps .content-card');
+            const aiWorkflowSteps = document.querySelectorAll('#ai-procurement-content .workflow-steps-wide .step');
+
+            function goToAiStep(step) {
+                aiSteps.forEach((card, index) => {
+                    card.style.display = (index + 1 === step) ? 'block' : 'none';
+                });
+                aiWorkflowSteps.forEach((s, index) => {
+                    s.classList.toggle('active', index + 1 === step);
+                });
+            }
+
+            document.getElementById('generateListBtn')?.addEventListener('click', function() {
+                alert('🤖 Generating AI purchase list... (Simulation)');
+                setTimeout(() => goToAiStep(2), 500);
+            });
+            document.getElementById('proceedToFinalize')?.addEventListener('click', () => goToAiStep(3));
+            document.getElementById('backToEdit')?.addEventListener('click', () => goToAiStep(2));
+            document.getElementById('approveList')?.addEventListener('click', function() {
+                alert('✅ Purchase list approved and saved to drafts!');
+                goToAiStep(4);
+            });
+            document.getElementById('printList')?.addEventListener('click', () => alert('🖨️ Opening print preview...'));
+            
+            // Purchase Verification Workflow
+            const pvSteps = document.querySelectorAll('.pv-steps .content-card');
+            const pvWorkflowSteps = document.querySelectorAll('#purchase-verification-content .workflow-steps-wide .step');
+
+            function goToPvStep(step) {
+                 pvSteps.forEach((card, index) => {
+                    card.style.display = (index + 1 === step) ? 'block' : 'none';
+                });
+                pvWorkflowSteps.forEach((s, index) => {
+                    s.classList.toggle('active', index + 1 === step);
+                });
+            }
+
+            document.getElementById('loadDraftBtn')?.addEventListener('click', function() {
+                alert('Draft Mar W2 loaded. Proceed to Step 2: Scan Items.');
+                goToPvStep(2);
+            });
+            document.getElementById('proceedToVerification')?.addEventListener('click', () => goToPvStep(3));
+            document.getElementById('recordVerification')?.addEventListener('click', function() {
+                alert('🔐 Verification recorded! Updating stock and finalizing purchase.');
+                goToPvStep(4);
+            });
+
+            // Culinary Operations Workflow Toggle
+            const dashboardView = document.getElementById('dashboardView');
+            const issueWorkflow = document.getElementById('issueWorkflow');
+            const returnWorkflow = document.getElementById('returnWorkflow');
+            const issueCard = document.getElementById('issueItemsCard');
+            const returnCard = document.getElementById('returnItemsCard');
+            const backFromIssue = document.getElementById('backFromIssue');
+            const backFromReturn = document.getElementById('backFromReturn');
+
+            function showCulinaryView(viewId) {
+                dashboardView.style.display = 'none';
+                issueWorkflow.style.display = 'none';
+                returnWorkflow.style.display = 'none';
+
+                if (viewId === 'issue') {
+                    issueWorkflow.style.display = 'block';
+                    issueCard?.classList.add('active');
+                    returnCard?.classList.remove('active');
+                } else if (viewId === 'return') {
+                    returnWorkflow.style.display = 'block';
+                    issueCard?.classList.remove('active');
+                    returnCard?.classList.add('active');
+                } else {
+                    dashboardView.style.display = 'block';
+                    issueCard?.classList.remove('active');
+                    returnCard?.classList.remove('active');
+                }
+                document.querySelector('.main-content').scrollTop = 0;
+            }
+
+            issueCard?.addEventListener('click', () => showCulinaryView('issue'));
+            returnCard?.addEventListener('click', () => showCulinaryView('return'));
+            backFromIssue?.addEventListener('click', () => showCulinaryView('dashboard'));
+            backFromReturn?.addEventListener('click', () => showCulinaryView('dashboard'));
+            document.getElementById('issueProceed1')?.addEventListener('click', () => alert('List generated. Proceeding to item issuance.'));
+            document.getElementById('issueProceed2')?.addEventListener('click', () => alert('✅ Items issued. Inventory updated.'));
+            document.getElementById('returnFinalize')?.addEventListener('click', () => alert('✅ Returns recorded. Inventory updated.'));
+
+            // Inventory Control Actions
+            document.getElementById('actionNewItem')?.addEventListener('click', () => alert('📝 Opening Add New Item form...'));
+            document.getElementById('actionStockTake')?.addEventListener('click', () => alert('📝 Opening stock take form...'));
+            document.getElementById('actionAdjustStock')?.addEventListener('click', () => alert('🔄 Opening stock adjustment...'));
+            document.getElementById('actionViewReports')?.addEventListener('click', () => alert('📊 Opening inventory reports...'));
+
+            // Simulation for student count update (from culinary-operations.html)
+            const studentsOpenedCount = document.getElementById('studentsOpenedCount');
+            const progressFill = document.getElementById('progressFill');
+            if (studentsOpenedCount && progressFill) {
+                setInterval(() => {
+                    const currentCount = parseInt(studentsOpenedCount.textContent);
+                    if (currentCount < 480) { 
+                        const newCount = Math.min(480, currentCount + Math.floor(Math.random() * 5));
+                        studentsOpenedCount.textContent = newCount;
+                        const percentage = (newCount / 480) * 100;
+                        progressFill.style.width = percentage + '%';
+                    }
+                }, 10000); 
+            }
+
+            // Initial view setup
+            switchPage('dashboard');
+        });
+    </script>
+</body>
+</html> -->
+
+
+
+<!--
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unified Management | StockFlow Pro</title>
+    <style>
+        /* ===== GLOBAL STYLES (from your existing files) ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            color: #333;
+        }
+
+        /* ===== SIDEBAR (Fixed and collapsed) ===== */
+        .sidebar {
+            width: 80px;
+            background: #2e7d32;
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 30px;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.7);
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .nav-icon:hover {
+            color: #fff;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-icon.active {
+            background: #4caf50;
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== MAIN CONTENT LAYOUT ===== */
+        .main-content {
+            margin-left: 80px;
+            padding: 40px;
+            width: calc(100% - 80px);
+        }
+        
+        /* Hide all pages by default, JS will show the active one */
+        .page-content {
+            display: none;
+        }
+        
+        .page-content.active {
+            display: block;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2e7d32;
+            font-weight: 300;
+        }
+
+        /* Reusable Buttons */
+        .btn-primary {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.1s;
+            background: #2e7d32;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #388e3c;
+        }
+
+        .btn-secondary {
+            padding: 10px 20px;
+            background: #fff;
+            color: #2e7d32;
+            border: 1px solid #2e7d32;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-secondary:hover {
+            background: #e8f5e9;
+        }
+
+        /* Reusable Card/Table Container */
+        .data-container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th, .data-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .data-table th {
+            background: #f1f8e9;
+            color: #2e7d32;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85em;
+        }
+
+        .data-table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* ===== 1. MEAL PLANNING SPECIFIC STYLES ===== */
+        .meal-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .meal-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #ccc;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        
+        .meal-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .meal-card.active {
+            border-left-color: #2e7d32;
+        }
+
+        .meal-card h3 {
+            margin-bottom: 5px;
+            color: #2e7d32;
+        }
+
+        .unit-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-top: 1px solid #eee;
+        }
+
+        .unit-display .units {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #d32f2f; /* Red for high unit cost */
+        }
+        
+        .unit-display.low .units {
+            color: #2e7d32; /* Green for low unit cost */
+        }
+
+        /* ===== 2. PURCHASE HISTORY SPECIFIC STYLES ===== */
+        .search-filter {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            align-items: center;
+        }
+
+        .search-filter input[type="text"],
+        .search-filter select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            flex-grow: 1;
+            max-width: 300px;
+        }
+        
+        .status-tag {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .status-tag.approved {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-tag.completed {
+            background-color: #e3f2fd;
+            color: #1e88e5;
+        }
+
+        .status-tag.rejected {
+            background-color: #ffebee;
+            color: #d32f2f;
+        }
+        
+        .purchaser-name {
+            font-weight: 500;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="nav-icon" data-page="dashboard">🏠</div>
+        <div class="nav-icon" data-page="ai-procurement">🤖</div>
+        <div class="nav-icon" data-page="purchase-verification">📄</div>
+        <div class="nav-icon" data-page="inventory-control">📦</div>
+        <div class="nav-icon" data-page="culinary-operations">👨‍🍳</div>
+        
+        <div class="nav-icon active" data-page="meal-planning" id="nav-meal-planning">📅</div> 
+        <div class="nav-icon" data-page="purchase-history" id="nav-purchase-history">📜</div> 
+        <div class="nav-icon" data-page="billing">💰</div>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="page-content active" id="meal-planning-page">
+            <div class="header">
+                <h1>📅 Meal Planning & Units</h1>
+                <div class="controls">
+                    <button class="btn-secondary" id="openHistory">📜 View Meal History</button>
+                    <button class="btn-primary" id="createNewPlan">✨ Create New Plan</button>
+                </div>
+            </div>
+
+            <div class="meal-cards">
+                <div class="meal-card active" data-meal="Breakfast">
+                    <h3>☀️ Breakfast Plan</h3>
+                    <p>Oatmeal, Paratha & Tea. Default 5 units.</p>
+                    <div class="unit-display low">
+                        <span>Current Unit Cost:</span>
+                        <span class="units">₹18.5</span>
+                    </div>
+                    <div class="unit-display">
+                        <span>Default Units:</span>
+                        <span>5 Units</span>
+                    </div>
+                </div>
+                
+                <div class="meal-card" data-meal="Lunch">
+                    <h3>🍽️ Lunch Plan</h3>
+                    <p>Chicken Curry, Rice & Salad. Default 10 units.</p>
+                    <div class="unit-display">
+                        <span>Current Unit Cost:</span>
+                        <span class="units">₹35.0</span>
+                    </div>
+                    <div class="unit-display">
+                        <span>Default Units:</span>
+                        <span>10 Units</span>
+                    </div>
+                </div>
+                
+                <div class="meal-card" data-meal="Dinner">
+                    <h3>🌙 Dinner Plan</h3>
+                    <p>Biryani, Raita & Soft Drink. Default 15 units.</p>
+                    <div class="unit-display">
+                        <span>Current Unit Cost:</span>
+                        <span class="units">₹48.2</span>
+                    </div>
+                    <div class="unit-display">
+                        <span>Default Units:</span>
+                        <span>15 Units</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="data-container">
+                <h2>Unit & Price Log for Active Meal (Breakfast)</h2>
+                <table class="data-table units-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Menu Items</th>
+                            <th>Base Units</th>
+                            <th>Calculated Cost (₹)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2025-12-08</td>
+                            <td class="daily-menu">Bread, Egg Fry, Juice</td>
+                            <td>5</td>
+                            <td>18.50</td>
+                            <td><button class="btn-secondary" style="padding: 5px 10px;">View Details</button></td>
+                        </tr>
+                        <tr>
+                            <td>2025-12-07</td>
+                            <td class="daily-menu">Pancakes, Syrup, Tea</td>
+                            <td>5</td>
+                            <td>19.10</td>
+                            <td><button class="btn-secondary" style="padding: 5px 10px;">View Details</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="page-content" id="purchase-history-page">
+            <div class="header">
+                <h1>📜 Purchase List History</h1>
+            </div>
+
+            <div class="search-filter">
+                <input type="text" id="searchInput" placeholder="Search by List ID or Purchaser...">
+                <select id="statusFilter">
+                    <option value="">All Statuses</option>
+                    <option value="approved">Approved</option>
+                    <option value="completed">Verification Completed</option>
+                    <option value="rejected">Rejected/Canceled</option>
+                </select>
+                <button class="btn-primary" id="applyFilter">🔍 Filter</button>
+            </div>
+
+            <div class="data-container">
+                <table class="data-table history-table">
+                    <thead>
+                        <tr>
+                            <th>List ID</th>
+                            <th>Generated Date</th>
+                            <th>Period</th>
+                            <th>Purchaser/Approver</th>
+                            <th>Total Items</th>
+                            <th>Estimated Cost (₹)</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="purchaseHistoryBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // =========================================================
+        // UNIFIED NAVIGATION & PAGE SWITCHING LOGIC
+        // =========================================================
+        function switchPage(pageId) {
+            // Deactivate all nav icons
+            document.querySelectorAll('.nav-icon').forEach(icon => icon.classList.remove('active'));
+            // Hide all page content
+            document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
+
+            // Activate the selected nav icon and show the page content
+            const activeIcon = document.querySelector(`.nav-icon[data-page="${pageId}"]`);
+            const activePage = document.getElementById(pageId + '-page');
+
+            if (activeIcon) activeIcon.classList.add('active');
+            if (activePage) activePage.classList.add('active');
+        }
+
+        // Attach listeners to sidebar icons
+        document.querySelectorAll('.nav-icon').forEach(icon => {
+            icon.addEventListener('click', function() {
+                const pageId = this.getAttribute('data-page');
+                if (pageId === 'meal-planning' || pageId === 'purchase-history') {
+                    switchPage(pageId);
+                } else {
+                    // Placeholder for existing pages
+                    alert(`Navigating to ${pageId.replace('-', ' ').toUpperCase()}... (Not implemented in this file)`);
+                }
+            });
+        });
+
+        // =========================================================
+        // MEAL PLANNING LOGIC
+        // =========================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Card activation logic
+            const mealCards = document.querySelectorAll('.meal-card');
+            const tableTitle = document.querySelector('#meal-planning-page h2');
+            
+            mealCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    mealCards.forEach(c => c.classList.remove('active'));
+                    this.classList.add('active');
+                    const mealType = this.getAttribute('data-meal');
+                    tableTitle.textContent = `Unit & Price Log for Active Meal (${mealType})`;
+                    // In a real app, this is where you'd fetch and update the table data
+                });
+            });
+
+            // Button actions
+            document.getElementById('openHistory').addEventListener('click', function() {
+                alert('Opening Meal Plan History...');
+            });
+
+            document.getElementById('createNewPlan').addEventListener('click', function() {
+                alert('Initiating New Meal Plan Creation Wizard...');
+            });
+        });
+
+        // =========================================================
+        // PURCHASE HISTORY LOGIC
+        // =========================================================
+        const purchaseHistoryData = [
+            { id: 'PL-2025-12-08', date: '2025-12-08', period: 'Weekly', purchaser: 'Aameen Fatima', items: 45, cost: 42500, status: 'completed' },
+            { id: 'PL-2025-12-05', date: '2025-12-05', period: 'Daily', purchaser: 'Wajeeha Malik', items: 12, cost: 8900, status: 'approved' },
+            { id: 'PL-2025-11-30', date: '2025-11-30', period: 'Monthly', purchaser: 'Muhammad Zuraiz', items: 110, cost: 185000, status: 'completed' },
+            { id: 'PL-2025-11-28', date: '2025-11-28', period: 'Weekly', purchaser: 'Zainab Amir', items: 35, cost: 31200, status: 'rejected' },
+            { id: 'PL-2025-11-25', date: '2025-11-25', period: 'Daily', purchaser: 'Aameen Fatima', items: 10, cost: 7550, status: 'completed' },
+        ];
+
+        function renderHistoryTable(data) {
+            const tableBody = document.getElementById('purchaseHistoryBody');
+            if (!tableBody) return;
+            tableBody.innerHTML = ''; // Clear existing rows
+
+            data.forEach(item => {
+                const statusClass = item.status.toLowerCase().replace(/[^a-z]/g, '');
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${item.id}</strong></td>
+                    <td>${item.date}</td>
+                    <td>${item.period}</td>
+                    <td class="purchaser-name">${item.purchaser}</td>
+                    <td>${item.items}</td>
+                    <td>${item.cost.toLocaleString()}</td>
+                    <td><span class="status-tag ${statusClass}">${item.status.charAt(0).toUpperCase() + item.status.slice(1)}</span></td>
+                `;
+                row.addEventListener('click', () => alert(`Viewing details for Purchase List ID: ${item.id}`));
+                tableBody.appendChild(row);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initial render for Purchase History page
+            renderHistoryTable(purchaseHistoryData);
+
+            // Filter logic for Purchase History
+            const applyFilterButton = document.getElementById('applyFilter');
+            if (applyFilterButton) {
+                 applyFilterButton.addEventListener('click', function() {
+                    const search = document.getElementById('searchInput').value.toLowerCase();
+                    const status = document.getElementById('statusFilter').value.toLowerCase();
+
+                    const filteredData = purchaseHistoryData.filter(item => {
+                        const matchesSearch = item.id.toLowerCase().includes(search) || item.purchaser.toLowerCase().includes(search);
+                        const matchesStatus = !status || item.status.toLowerCase() === status;
+                        return matchesSearch && matchesStatus;
+                    });
+
+                    renderHistoryTable(filteredData);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Billing Dashboard | StockFlow Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== GLOBAL VARIABLES (Adjusted to your theme) ===== */
+        :root {
+            --primary: #2e7d32; /* Your Main Green */
+            --secondary: #4caf50; /* Lighter Green Accent */
+            --success: #388e3c; /* Darker Success Green */
+            --danger: #d32f2f; /* Standard Danger Red */
+            --warning: #fbc02d; /* Standard Warning Yellow */
+            --text-dark: #333;
+            --text-light: #555;
+            --background: #f8f9fa; /* Your existing background color */
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-dark);
+            display: flex; /* Setup for fixed sidebar layout */
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR (80px, fixed, green theme) ===== */
+        /* NOTE: The original code used a 250px sidebar with full text. I've converted it to your 80px icon-only style for consistency. */
+        .sidebar-container {
+            width: 80px;
+            background: var(--primary);
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 30px;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            cursor: pointer;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.7);
+            transition: background 0.2s, color 0.2s;
+            position: relative; /* For tooltip functionality */
+        }
+        
+        .nav-icon.active {
+            background: var(--secondary);
+            color: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== MAIN CONTENT LAYOUT ===== */
+        .main-content {
+            flex: 1;
+            margin-left: 80px; /* Offset for the fixed sidebar */
+            padding: 40px;
+        }
+
+        /* The original header is removed as the fixed sidebar acts as the main branding/nav */
+        /* We'll use the Student Info block as a floating/fixed element if needed, but here it's integrated into the main page flow */
+
+        .header-top-bar {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px 15px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1rem;
+            color: #fff;
+        }
+        
+        /* Page Title */
+        .page-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 300;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-title h2 i {
+            color: var(--primary);
+        }
+
+        /* Buttons (Converted to your style) */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #2e7d32;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            transition: transform 0.3s, border 0.3s;
+            border-left: 5px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-left-color: var(--primary);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-light);
+        }
+
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .icon-blue {
+            background-color: #e3f2fd;
+            color: #1e88e5;
+        }
+
+        .icon-green {
+            background-color: #e8f5e9;
+            color: var(--success);
+        }
+
+        .icon-red {
+            background-color: #ffebee;
+            color: var(--danger);
+        }
+
+        .icon-orange {
+            background-color: #fff3e0;
+            color: var(--warning);
+        }
+
+        .card-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-value.danger-text {
+            color: var(--danger);
+        }
+
+        .card-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Month Grid & Transactions Table (Unified container style) */
+        .section-container {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-weight: 400;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        
+        /* Month Grid */
+        .month-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+        
+        .month-card {
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .month-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .month-card.paid {
+            background-color: #f1f8e9; /* Light green background */
+            border-color: var(--success);
+        }
+
+        .month-card.unpaid {
+            background-color: #ffebee; /* Light red background */
+            border-color: var(--danger);
+        }
+
+        .month-card.pending {
+            background-color: #fffde7; /* Light yellow background */
+            border-color: var(--warning);
+        }
+
+        .month-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .month-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .status-paid {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .status-unpaid {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .status-pending {
+            background-color: var(--warning);
+            color: var(--text-dark);
+        }
+
+        /* Table Style (Consistent with previous files) */
+        .transactions-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .transactions-table th {
+            background-color: #f1f8e9; /* Light green table header */
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .transactions-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            color: var(--text-light);
+        }
+
+        .transactions-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .transactions-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 2rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="sidebar-container">
+        <div class="nav-icon" title="Dashboard">🏠</div> 
+        <div class="nav-icon" title="AI Procurement">🤖</div>
+        <div class="nav-icon" title="Purchase Verification">📄</div>
+        <div class="nav-icon" title="Inventory Control">📦</div>
+        <div class="nav-icon" title="Culinary Operations">👨‍🍳</div>
+        <div class="nav-icon" title="Meal Planning">📅</div>
+        <div class="nav-icon active" title="Billing & Payment">💰</div> </nav>
+
+    <main class="main-content">
+        
+        <div class="header-top-bar">
+            <div class="user-info">
+                <div>
+                    <p style="font-weight: 600; color: var(--text-dark);">Student: Zainab Amir</p>
+                    <p style="font-size: 0.9rem; color: var(--text-light);">ID: SM2023002</p>
+                </div>
+                <div class="user-avatar">ZA</div>
+            </div>
+        </div>
+
+        <div class="page-title">
+            <h2><i class="fas fa-file-invoice-dollar"></i> Billing Dashboard</h2>
+            <div>
+                <button class="btn btn-primary" onclick="showPaymentModal()">
+                    <i class="fas fa-credit-card"></i> Make Payment
+                </button>
+            </div>
+        </div>
+
+        <div class="dashboard-cards">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Current Balance</h3>
+                    <div class="card-icon icon-red">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                </div>
+                <div class="card-value danger-text">₹ 2,550</div>
+                <p class="card-desc">Due for February 2024</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Total Units This Month</h3>
+                    <div class="card-icon icon-primary icon-green">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                </div>
+                <div class="card-value">85</div>
+                <p class="card-desc">Breakfast: 30, Lunch: 40, Dinner: 15</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Free Meals</h3>
+                    <div class="card-icon icon-orange">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                </div>
+                <div class="card-value">2</div>
+                <p class="card-desc">Remaining for this month</p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Payment Status</h3>
+                    <div class="card-icon icon-red">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                </div>
+                <div class="card-value danger-text" style="color: var(--danger);">UNPAID</div>
+                <p class="card-desc">Due Date: 5 March 2024</p>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title"><i class="fas fa-calendar-alt"></i> Monthly Billing Overview</h3>
+            <div class="month-grid" id="monthGrid">
+                </div>
+        </div>
+
+        <div class="section-container">
+            <h3 class="section-title"><i class="fas fa-history"></i> Recent Transactions</h3>
+            <div class="transactions-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Units</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Feb 28, 2024</td>
+                            <td>February 2024 Mess Bill</td>
+                            <td>85 units</td>
+                            <td>₹ 2,550</td>
+                            <td><span class="month-status status-unpaid">UNPAID</span></td>
+                            <td>
+                                <button class="btn btn-primary btn-sm" onclick="viewBillDetail('February')">View</button>
+                                <button class="btn btn-success btn-sm" onclick="payBill('February')">Pay</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Jan 31, 2024</td>
+                            <td>January 2024 Mess Bill</td>
+                            <td>78 units</td>
+                            <td>₹ 2,340</td>
+                            <td><span class="month-status status-paid">PAID</span></td>
+                            <td>
+                                <button class="btn btn-primary btn-sm" onclick="viewBillDetail('January')">View</button>
+                                <button class="btn btn-primary btn-sm" onclick="downloadReceipt('January')">Receipt</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Dec 31, 2023</td>
+                            <td>December 2023 Mess Bill</td>
+                            <td>82 units</td>
+                            <td>₹ 2,460</td>
+                            <td><span class="month-status status-paid">PAID</span></td>
+                            <td>
+                                <button class="btn btn-primary btn-sm" onclick="viewBillDetail('December')">View</button>
+                                <button class="btn btn-primary btn-sm" onclick="downloadReceipt('December')">Receipt</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Nov 30, 2023</td>
+                            <td>November 2023 Mess Bill</td>
+                            <td>75 units</td>
+                            <td>₹ 2,250</td>
+                            <td><span class="month-status status-paid">PAID</span></td>
+                            <td>
+                                <button class="btn btn-primary btn-sm" onclick="viewBillDetail('November')">View</button>
+                                <button class="btn btn-primary btn-sm" onclick="downloadReceipt('November')">Receipt</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Smart Mess Management System © 2024 | Group 2 - OOAD Project | PIEAS</p>
+            <p style="margin-top: 5px; font-size: 0.8rem;">Last Updated: March 1, 2024</p>
+        </div>
+    </main>
+
+    <div id="billDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Bill Details</h3>
+                <button class="close-modal" onclick="closeModal('billDetailModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Detailed bill information will appear here for the selected month.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Make Payment</h3>
+                <button class="close-modal" onclick="closeModal('paymentModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Payment gateway integration or options (Credit Card, Mobile Wallet) will be placed here.</p>
+                <button class="btn btn-success" style="margin-top: 20px;" onclick="alert('Proceeding to secure payment...'); closeModal('paymentModal');">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Data for monthly grid
+        const monthlyData = [
+            { month: 'Feb 2024', amount: '₹ 2,550', status: 'unpaid' },
+            { month: 'Jan 2024', amount: '₹ 2,340', status: 'paid' },
+            { month: 'Dec 2023', amount: '₹ 2,460', status: 'paid' },
+            { month: 'Nov 2023', amount: '₹ 2,250', status: 'paid' },
+            { month: 'Oct 2023', amount: '₹ 2,100', status: 'paid' },
+            { month: 'Sep 2023', amount: '₹ 2,050', status: 'paid' },
+            { month: 'Aug 2023', amount: '₹ 1,800', status: 'paid' },
+            { month: 'Jul 2023', amount: '₹ 1,500', status: 'pending' },
+        ];
+
+        function renderMonthGrid() {
+            const grid = document.getElementById('monthGrid');
+            if (!grid) return;
+
+            monthlyData.forEach(data => {
+                const card = document.createElement('div');
+                card.className = `month-card ${data.status}`;
+                card.setAttribute('onclick', `viewBillDetail('${data.month}')`);
+                
+                const statusClass = `status-${data.status}`;
+                const statusText = data.status.toUpperCase();
+                
+                card.innerHTML = `
+                    <p class="month-name">${data.month}</p>
+                    <p style="font-size: 1.5rem; font-weight: 700; color: var(--text-dark);">${data.amount}</p>
+                    <span class="month-status ${statusClass}">${statusText}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Modal functions
+        function showPaymentModal() {
+            document.getElementById('paymentModal').style.display = 'flex';
+        }
+
+        function viewBillDetail(month) {
+            document.getElementById('modalTitle').textContent = `Bill Details - ${month}`;
+            document.getElementById('billDetailModal').style.display = 'flex';
+            // In a real app, this would fetch and populate content based on the month
+        }
+        
+        function payBill(month) {
+            alert(`Initiating payment process for ${month}...`);
+            // showPaymentModal();
+        }
+        
+        function downloadReceipt(month) {
+            alert(`Downloading receipt for ${month}...`);
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMonthGrid();
+            
+            // Set active navigation state (7th icon)
+            document.querySelectorAll('.nav-icon').forEach((icon, index) => {
+                if (index === 6) { // 7th icon (index 6) is Billing
+                    icon.classList.add('active');
+                } else {
+                    icon.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

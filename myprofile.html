@@ -1,0 +1,526 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFlow Pro | My Profile & Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==================================== */
+        /* ===== BASE & UTILITY STYLES (Strictly Green & Orange) ===== */
+        /* ==================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            /* STICKING TO THE COLOR SCHEME */
+            --primary-color: #2e7d32; /* Green */
+            --secondary-color: #ff9800; /* Orange */
+            --danger-color: #f44336; /* Red */
+            --info-color: #2196f3; /* Blue (Used for QR/Info) */
+            --background-light: #f8f9fa;
+            --background-dark: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #666;
+            --border-color: #e0e0e0;
+            --shadow-light: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background: var(--background-light);
+            min-height: 100vh;
+            display: flex;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* General Card styles */
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            padding: 22px 30px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1b5e20;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        /* Form elements */
+        input[type="text"], input[type="password"], input[type="file"], select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 100%;
+            transition: border-color 0.2s;
+            background: var(--background-light);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        /* ==================================== */
+        /* ===== SIDEBAR (80px Standard) ===== */
+        /* ==================================== */
+        .sidebar {
+            width: 80px;
+            background: var(--primary-color);
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 30px;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .logo-icon-small {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .nav-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            transition: all 0.2s ease;
+            color: white;
+            font-size: 22px;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .nav-icon.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-icon.active::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 20px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        /* ==================================== */
+        /* ===== MAIN CONTENT & HEADER ===== */
+        /* ==================================== */
+        .main-content {
+            flex: 1;
+            margin-left: 80px; /* Offset for the sidebar */
+            padding: 25px;
+            min-height: 100vh;
+            width: calc(100% - 80px); /* Fill remaining space */
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-title {
+            color: var(--primary-color);
+            font-size: 26px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title i {
+            font-size: 22px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .role-selector {
+            display: flex;
+            align-items: center;
+            background: #f0f0f0;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 14px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        .role-selector i {
+            color: var(--secondary-color);
+            margin-right: 8px;
+        }
+
+        /* Module Specific Styles */
+        .dashboard-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 2fr; /* Profile actions smaller than main content */
+            gap: 25px; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            color: var(--primary-color);
+        }
+        
+        /* Profile Card Specific */
+        .profile-picture {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--background-dark);
+            border: 4px solid var(--primary-color);
+            margin: 0 auto 20px;
+            display: block;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .profile-info div {
+            padding: 10px 0;
+            border-bottom: 1px dashed var(--border-color);
+            font-size: 15px;
+        }
+        .profile-info strong {
+            display: inline-block;
+            width: 120px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        .profile-actions .btn {
+            width: 100%;
+            margin-bottom: 10px;
+            justify-content: flex-start;
+        }
+
+        /* QR Code Card Specific */
+        .qr-placeholder {
+            width: 100%;
+            height: 250px;
+            background: var(--background-dark);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            border: 2px dashed var(--border-color);
+        }
+        .qr-placeholder i {
+            font-size: 80px;
+            color: var(--info-color);
+        }
+        .qr-placeholder p {
+            margin-top: 10px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+        .qr-status-bar {
+            padding: 15px;
+            background: #e8f5e9; /* Light green */
+            color: var(--primary-color);
+            border-radius: 8px;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+        .qr-status-bar.invalid {
+            background: #ffebee; /* Light red */
+            color: var(--danger-color);
+        }
+
+
+        /* ==================================== */
+        /* ===== RESPONSIVENESS (Mobile) ===== */
+        /* ==================================== */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none; /* Hide sidebar completely for simple standalone view */
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+                width: 100%;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            /* Content Grids Stack on Mobile */
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .role-selector, .search-box, .btn-secondary {
+                /* Make header actions full width or stack nicely */
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar" class="sidebar">
+        <div class="logo-icon-small" title="StockFlow Pro">S</div>
+        
+        <a href="#" class="nav-icon" title="Dashboard"><i class="fas fa-tachometer-alt"></i></a>
+        <a href="#" class="nav-icon" title="AI Procurement"><i class="fas fa-robot"></i></a>
+        <a href="#" class="nav-icon" title="Purchase Verification"><i class="fas fa-clipboard-check"></i></a>
+        <a href="#" class="nav-icon" title="Inventory Control"><i class="fas fa-boxes"></i></a>
+        <a href="#" class="nav-icon" title="Current Units"><i class="fas fa-weight-hanging"></i></a>
+        <a href="#" class="nav-icon" title="Meal Planning"><i class="fas fa-calendar-alt"></i></a>
+        <a href="#" class="nav-icon" title="Select Meals"><i class="fas fa-clipboard-list"></i></a>
+        <a href="#" class="nav-icon" title="Culinary Operations"><i class="fas fa-utensils"></i></a>
+        <a href="#" class="nav-icon" title="Billing Page"><i class="fas fa-file-invoice-dollar"></i></a>
+        <a href="#" class="nav-icon" title="History & Reports"><i class="fas fa-chart-bar"></i></a>
+        <a href="#" class="nav-icon active" data-page="my-profile" title="My Profile & Settings">
+            <i class="fas fa-user-circle"></i>
+        </a>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="header">
+            <h1 class="page-title" id="pageTitle">
+                <i class="fas fa-user-circle"></i>  My Profile & Settings
+            </h1>
+            <div class="header-actions">
+                <div class="role-selector">
+                    <i class="fas fa-user-tag"></i> <span id="currentRole">Student</span>
+                </div>
+                <input type="text" class="search-box" placeholder="Search..." style="padding: 10px 15px; border-radius: 8px; width: 200px;">
+                <button class="btn btn-secondary" title="Notifications"><i class="fas fa-bell"></i></button>
+            </div>
+        </div>
+        
+        <div id="my-profile-content" class="page-content active">
+            <div class="dashboard-grid">
+                
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>👤 Account Information</h2>
+                    </div>
+                    <div class="card-content">
+                        <img src="https://images.unsplash.com/photo-1619895862022-09114b41f16f?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Profile Picture" class="profile-picture">
+                        
+                        <div class="profile-info" style="margin-bottom: 25px;">
+                            <div><strong>Name:</strong>  Zainab</div>
+                            <div><strong>Student ID:</strong> SF202500123</div>
+                            <div><strong>Role:</strong> Student</div>
+                            <div><strong>Email:</strong> zainab@gmail</div>
+                            <div><strong>G-Hostel Block:</strong> D-Wing</div>
+                        </div>
+
+                        <div class="profile-actions">
+                            <button class="btn btn-secondary" id="updatePhotoBtn"><i class="fas fa-camera"></i> Update Photo</button>
+                            <button class="btn btn-secondary" id="changePasswordBtn"><i class="fas fa-lock"></i> Change Password</button>
+                            <button class="btn btn-secondary" id="downloadCardBtn"><i class="fas fa-id-card"></i> Download Student Card</button>
+                            <button class="btn btn-secondary" id="viewBillsBtn"><i class="fas fa-file-invoice"></i> View Bills</button>
+                            <button class="btn btn-danger" style="background: var(--danger-color); color: white;" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>🍽️ Meal QR Code Generator</h2>
+                    </div>
+                    <div class="card-content">
+                        
+                        <div class="input-group" style="margin-bottom: 25px;">
+                            <label for="selectMeal">Select Meal Slot for QR</label>
+                            <select id="selectMeal">
+                                <option>Breakfast (7:00 AM)</option>
+                                <option selected>Lunch (1:00 PM)</option>
+                                <option>Dinner (7:00 PM)</option>
+                            </select>
+                        </div>
+
+                        <div id="qrCodeDisplay" class="qr-placeholder">
+                            <i class="fas fa-qrcode"></i>
+                            <p>Click 'Generate QR' to receive your meal code.</p>
+                        </div>
+                        
+                        <div style="text-align: right; margin-top: 25px; display: flex; justify-content: space-between; align-items: center;">
+                            <button class="btn btn-primary" id="generateQRBtn"><i class="fas fa-qrcode"></i> Generate New QR-Code</button>
+                            <span id="qrTimer" style="font-weight: 600; color: var(--danger-color);">QR Valid: 05:00</span>
+                        </div>
+                        
+                        <div id="qrStatus" class="qr-status-bar" style="margin-top: 25px;">
+                            <span>Current Status: Lunch QR ready for scanning.</span>
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Functionality to simulate QR Code generation and timer
+            const qrDisplay = document.getElementById('qrCodeDisplay');
+            const qrTimer = document.getElementById('qrTimer');
+            const qrStatus = document.getElementById('qrStatus');
+            const generateQRBtn = document.getElementById('generateQRBtn');
+            let timerInterval;
+
+            function startTimer(duration, display) {
+                let timer = duration, minutes, seconds;
+                clearInterval(timerInterval); // Clear any existing timer
+
+                timerInterval = setInterval(function () {
+                    minutes = parseInt(timer / 60, 10);
+                    seconds = parseInt(timer % 60, 10);
+
+                    minutes = minutes < 10 ? "0" + minutes : minutes;
+                    seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                    display.textContent = `QR Valid: ${minutes}:${seconds}`;
+
+                    if (--timer < 0) {
+                        clearInterval(timerInterval);
+                        display.textContent = "QR Expired";
+                        qrStatus.innerHTML = `<span>Current Status: QR Expired. Generate New Code.</span><i class="fas fa-times-circle"></i>`;
+                        qrStatus.classList.add('invalid');
+                        qrStatus.classList.remove('status-ready');
+                        qrDisplay.innerHTML = `<i class="fas fa-qrcode"></i><p>QR Code Expired. Generate a new one.</p>`;
+                    }
+                }, 1000);
+            }
+
+            generateQRBtn.addEventListener('click', function() {
+                const meal = document.getElementById('selectMeal').value;
+                
+                qrDisplay.innerHTML = `<i class="fas fa-qrcode" style="font-size: 100px; color: var(--primary-color);"></i><p style="font-weight: 700;">QR: ${Math.random().toString(36).substring(2,10).toUpperCase()}</p><p style="color: var(--primary-color); font-size: 12px;">Valid for: ${meal}</p>`;
+                
+                qrStatus.innerHTML = `<span>Current Status: ${meal} QR active. Scan now.</span><i class="fas fa-check-circle"></i>`;
+                qrStatus.classList.remove('invalid');
+                qrStatus.classList.add('status-ready');
+                
+                // Start a 5-minute (300 seconds) timer
+                startTimer(300, qrTimer);
+            });
+            
+            // Dummy actions for profile buttons
+            document.getElementById('updatePhotoBtn').addEventListener('click', () => alert('📸 Photo Update dialog opened.'));
+            document.getElementById('changePasswordBtn').addEventListener('click', () => alert('🔑 Change Password form displayed.'));
+            document.getElementById('downloadCardBtn').addEventListener('click', () => alert('🖨️ Student ID Card download initiated.'));
+            document.getElementById('viewBillsBtn').addEventListener('click', () => alert('🧾 Redirecting to View Bills page...'));
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                if (confirm('Are you sure you want to log out?')) {
+                    alert('👋 Logging out...');
+                    // In a real app, this would redirect to the login page.
+                }
+            });
+
+            // Initialize the QR status to expired/default on load
+            qrTimer.textContent = "QR Inactive";
+            qrStatus.innerHTML = `<span>Current Status: Ready to generate QR.</span><i class="fas fa-info-circle" style="color: var(--info-color);"></i>`;
+            qrStatus.classList.remove('invalid');
+            qrStatus.classList.add('status-ready');
+            qrStatus.style.background = '#e3f2fd'; 
+            qrStatus.style.color = 'var(--info-color)';
+        });
+    </script>
+</body>
+</html>

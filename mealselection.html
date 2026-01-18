@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Daily Meal Selection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ==================================== */
+        /* ===== BASE & UTILITY STYLES (Strictly Green & Orange) ===== */
+        /* ==================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        :root {
+            /* STICKING TO THE COLOR SCHEME */
+            --primary-color: #2e7d32; /* Green */
+            --secondary-color: #ff9800; /* Orange */
+            --danger-color: #f44336; /* Red */
+            --info-color: #2196f3; /* Blue */
+            --background-light: #f8f9fa;
+            --background-dark: #f5f5f5;
+            --text-dark: #333;
+            --text-light: #666;
+            --border-color: #e0e0e0;
+            --shadow-light: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        body {
+            background: var(--background-light);
+            min-height: 100vh;
+            display: flex;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* General Card styles */
+        .content-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-light);
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .card-header {
+            padding: 22px 30px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h2 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1b5e20;
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+        
+        /* Form elements */
+        input[type="text"], input[type="number"], select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 100%;
+            transition: border-color 0.2s;
+            background: var(--background-light);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: white;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        /* Tables */
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .items-table th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-dark);
+            border-bottom: 2px solid var(--border-color);
+            font-size: 14px;
+        }
+        .items-table td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        .items-table tr:hover {
+            background: #fafafa;
+        }
+        
+        /* Status Badges */
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .status-ready { background: #e8f5e9; color: var(--primary-color); }
+        .status-low { background: #ffebee; color: var(--danger-color); }
+
+
+        /* ==================================== */
+        /* ===== SIDEBAR (80px Standard) ===== */
+        /* ==================================== */
+        .sidebar {
+            width: 80px;
+            background: var(--primary-color);
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 30px;
+            box-shadow: 3px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .logo-icon-small {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 24px;
+            margin-bottom: 25px;
+        }
+
+        .nav-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            transition: all 0.2s ease;
+            color: white;
+            font-size: 22px;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .nav-icon.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-icon.active::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 20px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        /* ==================================== */
+        /* ===== MAIN CONTENT & HEADER ===== */
+        /* ==================================== */
+        .main-content {
+            flex: 1;
+            margin-left: 80px; /* Offset for the sidebar */
+            padding: 25px;
+            min-height: 100vh;
+            width: calc(100% - 80px); /* Fill remaining space */
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-title {
+            color: var(--primary-color);
+            font-size: 26px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title i {
+            font-size: 22px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .role-selector {
+            display: flex;
+            align-items: center;
+            background: #f0f0f0;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-size: 14px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        .role-selector i {
+            color: var(--secondary-color);
+            margin-right: 8px;
+        }
+
+        /* Module Specific Styles */
+        .dashboard-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 25px; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            color: var(--primary-color);
+        }
+
+        /* Specific for Meal Selection list */
+        .meal-list li {
+            padding: 10px 0; 
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+        .meal-list li:last-child {
+            border-bottom: none;
+        }
+        .meal-list input[type="checkbox"] {
+            /* Basic styling for checkbox */
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary-color);
+            margin-right: 15px;
+        }
+        .meal-list label {
+            font-weight: 600;
+            cursor: pointer;
+            flex-grow: 1;
+        }
+        .meal-list .meal-details {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+
+        /* ==================================== */
+        /* ===== RESPONSIVENESS (Mobile) ===== */
+        /* ==================================== */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none; /* Hide sidebar completely for simple standalone view */
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+                width: 100%;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .header-actions {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            /* Content Grids Stack on Mobile */
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .role-selector, .search-box, .btn-secondary {
+                /* Make header actions full width or stack nicely */
+                width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar" class="sidebar">
+        <div class="logo-icon-small" title="Zainab Amir">Z</div>
+        
+        <a href="#" class="nav-icon" title="Dashboard"><i class="fas fa-tachometer-alt"></i></a>
+        <a href="#" class="nav-icon" title="AI Procurement"><i class="fas fa-robot"></i></a>
+        <a href="#" class="nav-icon" title="Purchase Verification"><i class="fas fa-clipboard-check"></i></a>
+        <a href="#" class="nav-icon" title="Inventory Control"><i class="fas fa-boxes"></i></a>
+        <a href="#" class="nav-icon" title="Current Units"><i class="fas fa-weight-hanging"></i></a>
+        <a href="#" class="nav-icon" title="Meal Planning"><i class="fas fa-calendar-alt"></i></a>
+        <a href="#" class="nav-icon active" data-page="select-meals" title="Select Meals">
+            <i class="fas fa-clipboard-list"></i>
+        </a>
+        <a href="#" class="nav-icon" title="Culinary Operations"><i class="fas fa-utensils"></i></a>
+        <a href="#" class="nav-icon" title="Billing Page"><i class="fas fa-file-invoice-dollar"></i></a>
+        <a href="#" class="nav-icon" title="History & Reports"><i class="fas fa-chart-bar"></i></a>
+    </div>
+
+    <div class="main-content">
+        
+        <div class="header">
+            <h1 class="page-title" id="pageTitle">
+                <i class="fas fa-clipboard-list"></i> Daily Meal Selection
+            </h1>
+            <div class="header-actions">
+                <div class="role-selector">
+                    <i class="fas fa-user-tag"></i> <span id="currentRole">Stock Manager</span>
+                </div>
+                <input type="text" class="search-box" placeholder="Search items..." style="padding: 10px 15px; border-radius: 8px; width: 200px;">
+                <button class="btn btn-secondary" title="Notifications"><i class="fas fa-bell"></i></button>
+            </div>
+        </div>
+        
+        <div id="select-meals-content" class="page-content active">
+            <div class="dashboard-grid">
+                <div class="content-card">
+                    <div class="card-header">
+                        <h2>🍛 Today's Menu Selection (21/03/2025)</h2>
+                        <button class="btn btn-secondary"><i class="fas fa-calendar-day"></i> Change Date</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="input-group" style="margin-bottom: 25px;">
+                            <label for="selectTime">Meal Time Slot</label>
+                            <select id="selectTime">
+                                <option>Breakfast (7:00 AM)</option>
+                                <option selected>Lunch (1:00 PM)</option>
+                                <option>Dinner (7:00 PM)</option>
+                            </select>
+                        </div>
+
+                        <h3 style="margin-bottom: 15px; font-size: 16px;">Select Dishes for Issuance:</h3>
+                        <ul class="meal-list" style="list-style: none; padding-left: 0;">
+                            <li class="meal-item">
+                                <input type="checkbox" id="meal1" checked><label for="meal1">biryani</label>
+                                
+                            </li>
+                            <li class="meal-item">
+                                <input type="checkbox" id="meal2" checked><label for="meal2">dessert</label>
+                                
+                            </li>
+                            <li class="meal-item">
+                                <input type="checkbox" id="meal3" checked><label for="meal3">salad</label>
+                               
+                            </li>
+                            <li class="meal-item" style="border-bottom: none;">
+                                <input type="checkbox" id="meal4"><label for="meal4">pulao</label>
+                               
+                            </li>
+                        </ul>
+                        
+                        <p style="margin-top: 25px; font-size: 13px; color: var(--danger-color); padding: 10px; background: #fff8f8; border-radius: 6px;">
+                            <i class="fas fa-exclamation-circle"></i> Warning: Meal selection must be finalized before item issuance.
+                        </p>
+                        
+                        <div style="text-align: right; margin-top: 20px;">
+                            <button class="btn btn-primary"><i class="fas fa-check"></i> Finalize Daily Selection</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-card">
+                    <div class="card-header"><h2>📊 Estimated Ingredient Issuance</h2></div>
+                    <div class="card-content">
+                        <p style="margin-bottom: 15px; color: var(--text-light); font-size: 14px;">
+                            Estimated quantities required for the selected Lunch menu (500 servings).
+                        </p>
+                        <table class="items-table">
+                            <thead><tr><th>Item</th><th>Est. Qty Used</th><th>Current Stock</th></tr></thead>
+                            <tbody>
+                                <tr><td>biryani</td><td>10</td><td><span style="color: var(--primary-color); font-weight: 600;">85 KG</span></td></tr>
+                                <tr><td>pulao</td><td>50</td><td><span style="color: var(--primary-color); font-weight: 600;">150 KG</span></td></tr>
+                                <tr><td>dessert</td><td>25</td><td><span class="status-badge status-low">40 KG</span></td></tr>
+                                <tr><td>custard</td><td>5</td><td><span style="color: var(--primary-color); font-weight: 600;">22 Ltr</span></td></tr>
+                                <tr><td>salad</td><td>3</td><td><span style="color: var(--primary-color); font-weight: 600;">18 Pc</span></td></tr>
+                            </tbody>
+                        </table>
+                         <p style="margin-top: 20px; font-size: 14px; font-weight: 600;">Total Estimated Value: <span style="color: var(--primary-color);">₹12,450.00</span></p>
+                         <div style="text-align: right; margin-top: 20px;">
+                            <button class="btn btn-primary"><i class="fas fa-arrow-alt-circle-up"></i> Proceed to Issue Items</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    <script>
+        // Simple script to handle navigation link behavior in a standalone file
+        document.addEventListener('DOMContentLoaded', function() {
+            const navIcons = document.querySelectorAll('.nav-icon');
+            navIcons.forEach(icon => {
+                icon.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    // In a standalone page, we just show an alert instead of navigating
+                    const pageName = this.title;
+                    if (this.classList.contains('active')) {
+                        alert(`You are currently viewing the "${pageName}" page.`);
+                    } else {
+                        alert(`Navigating to the "${pageName}" page (In a full application).`);
+                    }
+                });
+            });
+
+            // Simple functionality for button actions
+            document.querySelector('.btn-primary[type="submit"]')?.addEventListener('click', function() {
+                alert('Daily Meal Selection finalized and ready for ingredient issuance.');
+            });
+            document.querySelector('.btn:contains("Proceed to Issue Items")')?.addEventListener('click', function() {
+                alert('Redirecting to Culinary Operations > Issue Items module.');
+            });
+        });
+    </script>
+</body>
+</html>
